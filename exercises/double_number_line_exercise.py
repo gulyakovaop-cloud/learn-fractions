@@ -164,6 +164,8 @@ class DoubleNumberLineExercise(Exercise):
                         (400 - question_surf.get_width() // 2, 40))
 
         self._draw_lines(screen)
+        self._draw_percent_ticks(screen, small_font)
+        self._draw_quantity_ticks(screen, small_font)
         self._draw_diagram_marks(screen, small_font)
         self._draw_options(screen, fonts)
 
@@ -264,6 +266,58 @@ class DoubleNumberLineExercise(Exercise):
             pygame.draw.line(screen, self.GRAY,
                              (x, self.line_top_y), (x, self.line_bottom_y), 1)
 
+    def _occupied_top_x_positions(self) -> List[float]:
+        """X positions where the problem already draws a label above the top line."""
+        if not self.current_problem:
+            return []
+        ptype = self.current_problem["type"]
+        if ptype == "find_value":
+            return [self._map_percent_to_x(self.current_problem["percent"])]
+        if ptype == "find_percent":
+            part = self.current_problem["part"]
+            whole = self.current_problem["whole"]
+            return [self._map_percent_to_x(part / whole * 100)]
+        return []
+
+    def _draw_percent_ticks(self, screen, font):
+        """Draw ticks and labels at 0%, 25%, 50%, 75%, 100% on the top line."""
+        if font is None:
+            return
+        occupied = self._occupied_top_x_positions()
+        for percent in (0, 25, 50, 75, 100):
+            x = int(self._map_percent_to_x(percent))
+            pygame.draw.line(screen, self.BLACK,
+                             (x, self.line_top_y - 8), (x, self.line_top_y + 8), 2)
+            # Skip the gray tick label if the problem already labels this spot
+            if any(abs(x - occ_x) < 40 for occ_x in occupied):
+                continue
+            self._draw_label(screen, font, f"{percent}%",
+                             x, self.line_top_y - 30, self.GRAY)
+
+    def _draw_quantity_ticks(self, screen, font):
+        """
+        Draw ticks and labels (0 and max) on the quantity line.
+
+        Only shown when the whole number is visible in the diagram,
+        otherwise the scale would spoil the answer.
+        """
+        if font is None or not self.current_problem:
+            return
+        ptype = self.current_problem["type"]
+        if ptype not in ("find_value", "find_percent"):
+            return
+        whole = self._round(self.current_problem["whole"])
+        x_max = int(self._map_percent_to_x(100))
+        pygame.draw.line(screen, self.BLACK,
+                         (self.line_start_x, self.line_bottom_y - 8),
+                         (self.line_start_x, self.line_bottom_y + 8), 2)
+        pygame.draw.line(screen, self.BLACK,
+                         (x_max, self.line_bottom_y - 8), (x_max, self.line_bottom_y + 8), 2)
+        # 0 label at the left end, max value already labeled at 100%
+        # by the diagram marks, so only add 0 here.
+        self._draw_label(screen, font, "0",
+                         self.line_start_x, self.line_bottom_y + 15, self.GRAY)
+
     def _draw_diagram_marks(self, screen, font):
         """Draw the diagram specifics for the current problem type."""
         if not self.current_problem or font is None:
@@ -271,6 +325,8 @@ class DoubleNumberLineExercise(Exercise):
 
         ptype = self.current_problem["type"]
 
+        # Only known values are drawn on the diagram; the unknown stays
+        # unmarked so its position doesn't reveal the answer.
         if ptype in ("find_value", "find_percent"):
             # Whole number known, shown near the 100% position
             self._draw_label(screen, font, str(self.current_problem["whole"]),
@@ -278,45 +334,30 @@ class DoubleNumberLineExercise(Exercise):
 
         if ptype == "find_value":
             # Percentage known, shown near its position on the top line
-            self._draw_label(screen, font, f"{self.current_problem['percent']}%",
+            self._draw_label(screen, font, f"{self.current_problem['percent']:g}%",
                              self._map_percent_to_x(self.current_problem["percent"]),
                              self.line_top_y - 30)
-            # Question mark for the unknown part on the quantity line
-            self._draw_label(screen, font, "?",
-                             self._map_percent_to_x(self.current_problem["percent"]),
-                             self.line_bottom_y + 15, self.BLUE)
 
         if ptype == "find_percent":
-            # Known part aligned with its percentage; ? at that percent on top line
+            # Known part aligned with its percentage on the quantity line
             part = self.current_problem["part"]
             whole = self.current_problem["whole"]
             percent_x = self._map_percent_to_x(part / whole * 100)
             self._draw_label(screen, font, str(part), percent_x,
                              self.line_bottom_y + 15)
-            self._draw_label(screen, font, "?", percent_x,
-                             self.line_top_y - 30, self.BLUE)
 
         if ptype == "find_whole":
-            # Known part shown at its percentage; ? at the 100% position
+            # Known part shown at its percentage; the whole stays unmarked
             percent = self.current_problem["percent"]
             self._draw_label(screen, font, str(self.current_problem["part"]),
                              self._map_percent_to_x(percent),
                              self.line_bottom_y + 15)
-            self._draw_label(screen, font, "?", self._map_percent_to_x(100),
-                             self.line_bottom_y + 15, self.BLUE)
 
         if ptype == "missing_value":
-            # Known pair aligned on the left; ? at the second percentage
+            # Known pair aligned on the left; the asked value stays unmarked
             pa = self.current_problem["percent_a"]
-            pb = self.current_problem["percent_b"]
-            whole = self.current_problem["whole"]
             self._draw_label(screen, font, str(self.current_problem["part_a"]),
                              self._map_percent_to_x(pa), self.line_bottom_y + 15)
-            self._draw_label(screen, font, "?", self._map_percent_to_x(pb),
-                             self.line_bottom_y + 15, self.BLUE)
-            # 100% and whole number at the far right
-            self._draw_label(screen, font, str(self._round(whole)),
-                             self._map_percent_to_x(100), self.line_bottom_y + 15)
 
     def _draw_label(self, screen, font, text: str, x: float, y: int,
                     color=None):

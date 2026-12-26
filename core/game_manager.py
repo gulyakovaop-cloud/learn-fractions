@@ -1,5 +1,6 @@
 import datetime
 import random
+import sys
 from typing import List, Any, Optional
 import pygame
 
@@ -40,7 +41,9 @@ class GameManager:
         self.BUTTON_WIDTH = 150
         self.BUTTON_HEIGHT = 50
         self.BUTTON_X = 600  # WIDTH - 200, assuming WIDTH=800
-        self.BUTTON_Y = 320  # HEIGHT - 80, assuming HEIGHT=400
+        self.BUTTON_Y = 530  # HEIGHT - 70, assuming HEIGHT=600 (bottom-right corner)
+        self.EXIT_BUTTON_X = 50  # bottom-left corner, mirroring Next
+        self.EXIT_BUTTON_Y = 530
 
     def next_question(self):
         """Generate the next random question."""
@@ -96,14 +99,19 @@ class GameManager:
             # Render the exercise
             self.current_exercise.render_question(self.screen, self.fonts)
 
+            # Small title of the current exercise type (top-left corner)
+            self._draw_exercise_type_title(self.current_exercise.get_type())
+
             # Render feedback if guess was made
             if self.guess_made:
                 self.current_exercise.render_feedback(
                     self.screen, self.guess, self.correct_answer, self.fonts
                 )
 
-        # Draw next button
+        # Draw next and exit buttons
         self._draw_button("Next", self.BUTTON_X, self.BUTTON_Y,
+                         self.BUTTON_WIDTH, self.BUTTON_HEIGHT)
+        self._draw_button("Exit", self.EXIT_BUTTON_X, self.EXIT_BUTTON_Y,
                          self.BUTTON_WIDTH, self.BUTTON_HEIGHT)
 
     def handle_input(self, event) -> bool:
@@ -132,6 +140,12 @@ class GameManager:
         Returns:
             True if the click was handled
         """
+        # Check if exit button clicked
+        if (self.EXIT_BUTTON_X <= mouse_x <= self.EXIT_BUTTON_X + self.BUTTON_WIDTH and
+            self.EXIT_BUTTON_Y <= mouse_y <= self.EXIT_BUTTON_Y + self.BUTTON_HEIGHT):
+            pygame.quit()
+            sys.exit()
+
         # Check if next button clicked
         if (self.BUTTON_X <= mouse_x <= self.BUTTON_X + self.BUTTON_WIDTH and
             self.BUTTON_Y <= mouse_y <= self.BUTTON_Y + self.BUTTON_HEIGHT):
@@ -189,6 +203,15 @@ class GameManager:
                     self.make_guess(guess)
                     return True
         return False
+
+    def _draw_exercise_type_title(self, exercise_type: str):
+        """Draw a small title with the current exercise type in the corner."""
+        small_font = self.fonts.get('small', self.fonts.get('font'))
+        if not small_font or not exercise_type:
+            return
+        title = exercise_type.replace('_', ' ').title()
+        text_surf = small_font.render(title, True, (128, 128, 128))
+        self.screen.blit(text_surf, (10, 10))
 
     def _draw_button(self, text: str, x: int, y: int, width: int, height: int,
                     color: tuple = (200, 200, 200)):
