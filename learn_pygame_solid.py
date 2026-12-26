@@ -39,19 +39,20 @@ def main():
 
     # Create exercises
     exercises = [
-        NumberLineExercise(),
-        FractionComparisonExercise(),
+        # NumberLineExercise(),
+        # FractionComparisonExercise(),
         # AdvancedFractionComparisonExercise(difficulty="easy"),
         # AdvancedFractionComparisonExercise(difficulty="medium"),
-        AdvancedFractionComparisonExercise(difficulty="hard"),
+        # AdvancedFractionComparisonExercise(difficulty="hard"),
         # MultiplicationExercise(difficulty="easy"),
-        MultiplicationExerciseNum(5),
-        MultiplicationExerciseNum(6),
-        MultiplicationExerciseNum(7),
+        MultiplicationExerciseNum(3),
+        MultiplicationExerciseNum(4),
+        # MultiplicationExerciseNum(6),
+        # MultiplicationExerciseNum(7),
         # MultiplicationExercise(difficulty="medium"),
         # MultiplicationExercise(difficulty="hard"),
-        DoubleNumberLineExercise(difficulty="easy"),
-        DoubleNumberLineExercise(difficulty="medium"),
+        # DoubleNumberLineExercise(difficulty="easy"),
+        # DoubleNumberLineExercise(difficulty="medium"),
         # DoubleNumberLineExercise(difficulty="hard"),  # Commented out for initial testing
     ]
 
