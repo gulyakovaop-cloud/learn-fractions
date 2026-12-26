@@ -6,6 +6,7 @@ from typing import List, Any, Optional
 import pygame
 
 from core.exercise import Exercise
+from core.picker import RandomStrategy
 from core.progress_logger import ProgressLogger
 
 
@@ -13,7 +14,7 @@ class GameManager:
     """Main coordinator for the fractions learning game."""
 
     def __init__(self, exercises: List[Exercise], screen: pygame.Surface,
-                 fonts: dict):
+                 fonts: dict, picker=None):
         """
         Initialize the game manager.
 
@@ -21,12 +22,16 @@ class GameManager:
             exercises: List of available exercises
             screen: Pygame screen surface
             fonts: Dictionary of fonts
+            picker: PickerStrategy for choosing questions within an exercise
+                    (defaults to RandomStrategy)
         """
         self.exercises = exercises
         self.screen = screen
         self.fonts = fonts
         # Optional platform context (Task 8); defaults to direct pygame audio
         self.platform_context = None
+        # Question picker strategy (Task 9); injectable for future strategies
+        self.picker = picker if picker is not None else RandomStrategy()
 
         # Game state
         self.current_exercise: Optional[Exercise] = None
@@ -58,9 +63,17 @@ class GameManager:
         self.EXIT_BUTTON_Y = 530
 
     def next_question(self):
-        """Generate the next random question."""
+        """Generate the next question."""
         self.current_exercise = random.choice(self.exercises)
-        self.question_text, self.correct_answer = self.current_exercise.generate_question()
+        # Task 9: if the exercise declares a question universe, let the
+        # picker strategy choose the item; otherwise legacy behavior.
+        universe = self.current_exercise.get_question_universe()
+        if universe:
+            item = self.picker.pick(universe)
+            self.question_text, self.correct_answer = \
+                self.current_exercise.generate_question(item)
+        else:
+            self.question_text, self.correct_answer = self.current_exercise.generate_question()
         self.guess_made = False
         self.guess = None
         self.accuracy = 0.0

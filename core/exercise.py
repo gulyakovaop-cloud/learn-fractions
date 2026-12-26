@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Tuple, Any
+from typing import Tuple, Any, List, Optional
 
 
 class Exercise(ABC):
@@ -38,6 +38,19 @@ class Exercise(ABC):
             String like "number_line", "fraction_comparison", etc.
         """
         pass
+
+    def get_question_universe(self) -> Optional[List]:
+        """
+        Return all questions this exercise can ask (TASK9).
+
+        Each item is a QuestionItem from core.picker that the framework's
+        picker strategy can select. Exercises that don't override this
+        keep their legacy internal randomness.
+
+        Returns:
+            List of QuestionItem, or None if the exercise has no universe.
+        """
+        return None
 
     def render_question(self, screen, fonts: dict):
         """

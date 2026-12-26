@@ -46,8 +46,11 @@ def main():
         # AdvancedFractionComparisonExercise(difficulty="medium"),
         # AdvancedFractionComparisonExercise(difficulty="hard"),
         # MultiplicationExercise(difficulty="easy"),
-        MultiplicationExerciseNum(3),
+        # MultiplicationExerciseNum(3),
+        
         MultiplicationExerciseNum(4),
+        MultiplicationExerciseNum(5),
+
         # MultiplicationExerciseNum(6),
         # MultiplicationExerciseNum(7),
         # MultiplicationExercise(difficulty="medium"),
