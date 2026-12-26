@@ -17,7 +17,8 @@ from typing import Tuple, Any, List, Optional, Dict
 import pygame
 
 from core.exercise import Exercise
-from exercises.russian_alphabet_data import RussianLetter, get_all_letters
+from core.picker import QuestionItem
+from exercises.russian_alphabet_data import RussianLetter, get_all_letters, get_letter_by_id
 
 
 class RussianLetterListeningExercise(Exercise):
@@ -89,16 +90,26 @@ class RussianLetterListeningExercise(Exercise):
             # Store first match (could be extended to pick randomly)
             self._audio_loaded[letter.letter_id] = matches[0]
     
-    def generate_question(self) -> Tuple[str, Any]:
+    def get_question_universe(self) -> List[QuestionItem]:
+        """All 33 letters (TASK9); the framework picker chooses which to ask."""
+        return [QuestionItem(('letter', letter.letter_id)) for letter in get_all_letters()]
+
+    def generate_question(self, item: Optional[QuestionItem] = None) -> Tuple[str, Any]:
         """
         Generate a new listening question.
-        
+
+        Args:
+            item: QuestionItem with key ('letter', letter_id) picked by the
+                  framework; if None, picks a random letter (legacy behavior).
+
         Returns:
             Tuple of (question_text, correct_answer_letter)
         """
-        # Pick a random letter as the target
         all_letters = get_all_letters()
-        self._current_letter = random.choice(all_letters)
+        if item is not None:
+            self._current_letter = get_letter_by_id(item.key[1])
+        else:
+            self._current_letter = random.choice(all_letters)
         self._correct_answer = self._current_letter
         
         # Pick 3 distractors (prefer visually similar letters if possible)

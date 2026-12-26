@@ -6,7 +6,7 @@ from typing import List, Any, Optional
 import pygame
 
 from core.exercise import Exercise
-from core.picker import RandomStrategy
+from core.picker import RoundRobinStrategy
 from core.progress_logger import ProgressLogger
 
 
@@ -23,7 +23,7 @@ class GameManager:
             screen: Pygame screen surface
             fonts: Dictionary of fonts
             picker: PickerStrategy for choosing questions within an exercise
-                    (defaults to RandomStrategy)
+                    (defaults to RoundRobinStrategy)
         """
         self.exercises = exercises
         self.screen = screen
@@ -31,7 +31,7 @@ class GameManager:
         # Optional platform context (Task 8); defaults to direct pygame audio
         self.platform_context = None
         # Question picker strategy (Task 9); injectable for future strategies
-        self.picker = picker if picker is not None else RandomStrategy()
+        self.picker = picker if picker is not None else RoundRobinStrategy()
 
         # Game state
         self.current_exercise: Optional[Exercise] = None

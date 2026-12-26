@@ -1,13 +1,16 @@
-"""Question picker framework (TASK9, Step 1).
+"""Question picker framework (TASK9).
 
 Exercises declare a universe of questions (list of QuestionItem).
 A PickerStrategy decides which item comes next.
-Step 1 ships only RandomStrategy - behavior equals today's uniform random.
+
+Strategies:
+- RandomStrategy: uniform random (Step 1)
+- RoundRobinStrategy: no repeats until all seen (Step 2)
 """
 
 import random
 from abc import ABC, abstractmethod
-from typing import List
+from typing import Dict, List
 
 
 class QuestionItem:
@@ -41,3 +44,28 @@ class RandomStrategy(PickerStrategy):
 
     def pick(self, universe: List[QuestionItem]) -> QuestionItem:
         return random.choice(universe)
+
+
+class RoundRobinStrategy(PickerStrategy):
+    """
+    Pick items in shuffled order; no repeats until all have been seen.
+
+    A single queue tracks remaining items across calls, so items picked
+    before switching to another exercise are not re-picked in the same
+    cycle. After the queue empties, it is reshuffled.
+    """
+
+    def __init__(self):
+        # universe signature -> remaining shuffled items
+        self._queues: Dict[tuple, List[QuestionItem]] = {}
+
+    def pick(self, universe: List[QuestionItem]) -> QuestionItem:
+        # Signature is order-independent, so the same universe always
+        # maps to the same queue even if the exercise regenerates it.
+        signature = tuple(sorted(item.key for item in universe))
+        queue = self._queues.get(signature)
+        if not queue:
+            queue = universe.copy()
+            random.shuffle(queue)
+            self._queues[signature] = queue
+        return queue.pop()

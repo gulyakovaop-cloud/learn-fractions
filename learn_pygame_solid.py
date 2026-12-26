@@ -63,7 +63,7 @@ def main():
         RussianLetterListeningExercise(),
     ]
 
-    # Create game manager
+    # Create game manager (default picker: RoundRobinStrategy)
     game_manager = GameManager(exercises, screen, fonts)
 
     # Initialize first question

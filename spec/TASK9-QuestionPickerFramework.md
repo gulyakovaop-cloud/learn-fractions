@@ -134,11 +134,27 @@ Deliverables:
 **Behavior with STEP 1 must be equivalent to today** (uniform random), so
 this is a pure structural refactor that is easy to review.
 
+## Step 2 — RoundRobinStrategy (DONE)
+
+- `RoundRobinStrategy` in `core/picker.py`: shuffles the universe into a
+  queue keyed by an order-independent signature of item keys; pops one item
+  per pick; reshuffles when the queue empties. Different exercises keep
+  independent queues, so interleaving exercises does not reset progress.
+- **Made the default**: `GameManager` now defaults to `RoundRobinStrategy`
+  (inject `RandomStrategy` explicitly to get old behavior).
+- Tests: no repeats within a full cycle, shuffled (not fixed) order,
+  independent queues per universe, GameManager default verified.
+
+## Step 2.5 — Alphabet exercise adopts the picker (DONE)
+
+`RussianLetterListeningExercise` now declares its universe
+(`('letter', letter_id)` for all 33 letters) and accepts the picked item in
+`generate_question(item)` (legacy random path kept when item is None).
+Result: every letter is asked exactly once per cycle before any repeats.
+Tests: universe size/uniqueness, item-driven generation, legacy fallback.
+
 ## Future steps (NOT in this task, for review & approval)
 
-- **Step 2 — `RoundRobinStrategy`**: shuffle the universe; never repeat an
-  item until all have been seen; then reshuffle. Fixes the repetition problem
-  for small pools.
 - **Step 3 — `AdaptiveStrategy`**: in-session history of correct/incorrect
   per `QuestionItem`; weight pick probability toward recently-missed items,
   blended with randomness (e.g. 50% weighted / 50% uniform).
