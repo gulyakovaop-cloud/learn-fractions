@@ -16,13 +16,14 @@ order; keep each phase usable and tested before moving on.
 - The initial curriculum covers all 33 Russian letters. Show each uppercase
   letter together with its lowercase form; they are one learning item, not two.
 - Teach letter names first. Letter sounds are a separate exercise class that
-  can be enabled or disabled independently.
+  can be enabled or disabled independently; a learner can choose either class
+  during practice.
 - Keep child-facing instructions in simple English. Russian letters and words
   are Russian-language content.
 - Russian content always uses dark blue and English content always uses dark
   orange. Also label the language; color must not be the only distinction.
-- After each incorrect answer, play a correct pronunciation and allow another
-  attempt. Move on after a correct answer, or after three incorrect attempts;
+- After each incorrect or unclear answer, play a correct pronunciation and allow another
+  attempt. Move on after a correct answer, or after three incorrect or unclear attempts;
   in the latter case mark the letter for later practice.
 - Unclear or absent speech counts as an incorrect attempt. A microphone,
   model-service, or playback failure is a system error, not a learner mistake.
@@ -31,7 +32,7 @@ order; keep each phase usable and tested before moving on.
 
 ## Exercise Modes
 
-The letter-name exercise supports:
+The name-speaking and sound-speaking exercise classes support these modes independently:
 
 1. **Ordered**: practice the alphabet from first to last.
 2. **Random**: practice a shuffled set without repeating a letter until the
@@ -39,15 +40,15 @@ The letter-name exercise supports:
 3. **Hard letters**: practice a caller-provided list of letters. Validate the
    list and report invalid or empty configuration clearly.
 
-The hard-letter list is explicitly provided in the initial implementation.
+Each class can be enabled or disabled independently. The hard-letter list is explicitly provided in the initial implementation.
 Deriving it automatically from progress is a later enhancement.
 
 ## Speech Interaction
 
-For each letter:
+For each letter, apply this flow to both name-speaking and sound-speaking exercise classes:
 
 1. Show its uppercase and lowercase forms and a simple English instruction,
-   such as “Say the letter name.”
+   such as “Say the letter name” or “Say the letter sound.”
 2. Start a visible `3–2–1` countdown, then begin microphone capture
    automatically.
 3. Show a left-to-right progress bar while recording, with a maximum duration
@@ -97,8 +98,7 @@ them behind success-shaped fallbacks.
 
 - Speech recognition/checking uses a locally running OpenAI-compatible API
   with Gemma 4 12B and audio input.
-- Correct-pronunciation audio can come from curated recordings or Qwen3-TTS.
-  Prefer a recorded clip when available; make TTS an injectable alternative.
+- Correct-pronunciation audio comes from curated recordings or Qwen3-TTS, selected through dependency injection.
 - Keep endpoint, model identifiers, and provider configuration outside the
   exercise logic. Do not hard-code secrets.
 - Validate the model response against the typed result contract before using
@@ -147,6 +147,9 @@ history in a later phase.
   path. No microphone or model call is required in this phase.
 - Add focused tests for the alphabet inventory, case pairing, and ordered
   sequence.
+- Establish the port/interface boundaries for future audio capture, evaluation,
+  pronunciation, playback, and progress storage, even though Phase 1 does not
+  implement them.
 
 **Acceptance criteria**
 
@@ -161,7 +164,7 @@ history in a later phase.
   playback ports.
 - Implement the Pygame microphone adapter and local OpenAI-compatible Gemma
   adapter.
-- Add the 3–2–1 countdown, 10-second maximum recording, visible progress bar (timer for recording time),
+- Add the 3–2–1 countdown, 10-second maximum recording, visible recording-time progress bar,
   checking state, and three-way evaluation result.
 - Keep capture and network/model work off the Pygame event loop.
 
@@ -208,6 +211,7 @@ history in a later phase.
 
 - Add a distinct speaking exercise for letter sounds; do not ask the learner
   to provide both a letter name and sound in a single response.
+- Support ordered, random, and hard-letter modes independently of the name-speaking class.
 - Keep it independently configurable and reuse the audio, pronunciation, and
   progress ports.
 - Curate and review sound prompts, including context-sensitive Russian
@@ -219,16 +223,16 @@ history in a later phase.
   answers.
 - Each exercise can be enabled or disabled independently.
 
-### Phase 6: Visual Reading Exercises
+### Phase 6: Picture and Word Recognition Exercises
 
-- Add picture matching for a Russian letter and an associated Russian word.
-- Add short Russian-word reading (about 4–5 letters) with the target letter
-  highlighted.
+- Add a picture-matching exercise: show a Russian letter and choose the matching picture/word.
+- Add a short Russian-word reading exercise: show a short Russian word (about 4–5 letters) with the target letter
+  highlighted and ask the learner to read it aloud.
 - Keep pictures and word examples in data, separate from exercise logic.
 
 **Acceptance criteria**
 
-- Each item has a reviewed Russian word/picture association.
+- Picture items have a reviewed Russian word/picture association.
 - The target letter is easy to locate without confusing it with feedback
   colors.
 
@@ -260,6 +264,12 @@ history in a later phase.
   microphone/model/TTS package.
 - Provider and platform adapters can be replaced through dependency injection.
 
+## Additional Ideas (Not in Initial Implementation)
+
+- Automatically derive hard letters from progress history instead of only using
+  a caller-provided list.
+- Extend the progress reporter to visualize alphabet learning outcomes.
+
 ## Testing
 
 - Unit-test alphabet data, sequence modes, response handling, retry limits,
@@ -282,3 +292,9 @@ history in a later phase.
   evaluator must return the three-way result and confidence where available.
 - How history-derived hard letters are selected (for example, minimum attempt
   count and success-rate threshold).
+- Which letter should be shown first in ordered mode.
+- Exact dark-blue and dark-orange RGB or hex color values.
+- What happens when a learner repeats the same letter incorrectly in the same
+  practice session.
+- Whether the learner can cancel or repeat a recording before the 10-second
+  maximum.
