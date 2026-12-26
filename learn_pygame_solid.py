@@ -8,6 +8,7 @@ from exercises.fraction_comparison_exercise import FractionComparisonExercise
 from exercises.advanced_fraction_comparison_exercise import AdvancedFractionComparisonExercise
 from exercises.multiplication_exercise import MultiplicationExercise
 from exercises.double_number_line_exercise import DoubleNumberLineExercise
+from exercises.russian_letter_listening_exercise import RussianLetterListeningExercise
 
 
 def main():
@@ -54,6 +55,9 @@ def main():
         # DoubleNumberLineExercise(difficulty="easy"),
         # DoubleNumberLineExercise(difficulty="medium"),
         # DoubleNumberLineExercise(difficulty="hard"),  # Commented out for initial testing
+        
+        # Task 7: Russian alphabet exercises
+        RussianLetterListeningExercise(),
     ]
 
     # Create game manager

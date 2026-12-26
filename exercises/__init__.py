@@ -6,6 +6,7 @@ from .advanced_fraction_comparison_exercise import AdvancedFractionComparisonExe
 from .multiplication_exercise import MultiplicationExercise
 from .multiplication_exercise_num import MultiplicationExerciseNum
 from .double_number_line_exercise import DoubleNumberLineExercise
+from .russian_letter_listening_exercise import RussianLetterListeningExercise
 
 __all__ = [
     'NumberLineExercise',
@@ -14,4 +15,5 @@ __all__ = [
     'MultiplicationExercise',
     'MultiplicationExerciseNum',
     'DoubleNumberLineExercise',
+    'RussianLetterListeningExercise',
 ]
