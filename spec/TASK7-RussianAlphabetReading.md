@@ -1,300 +1,333 @@
-# TASK 7: Russian Alphabet Reading Exercises
+# TASK 7 (v2): Russian Alphabet Games — Simplified
 
 ## Objective
 
-Add a set of Russian-reading exercises for a Grade 3 learner whose current
-instruction language is English. Begin with recognizing and saying Russian
-letter names. Build the feature in small, testable phases while keeping the
-learning logic independent of Pygame, microphone hardware, and model vendors so
-that a web interface can be added later.
+Add Russian-alphabet exercises that reuse the existing exercise architecture
+(`Exercise` + `GameManager`) with the smallest possible refactor. The first
+level is a listening game: the learner hears a Russian letter name and picks
+the matching letter from 4 options. Speaking with a microphone is deferred to
+later phases.
 
-This document is an implementation task specification. Complete the phases in
-order; keep each phase usable and tested before moving on.
+This revision replaces the original speech-first plan; speaking exercises
+with a microphone are moved to "Later phases" at the end of this document.
 
-## Learner and Teaching Decisions
+## Design Decisions (agreed)
 
-- The initial curriculum covers all 33 Russian letters. Show each uppercase
-  letter together with its lowercase form; they are one learning item, not two.
-- Teach letter names first. Letter sounds are a separate exercise class that
-  can be enabled or disabled independently; a learner can choose either class
-  during practice.
-- Keep child-facing instructions in simple English. Russian letters and words
-  are Russian-language content.
-- Russian content always uses dark blue and English content always uses dark
-  orange. Also label the language; color must not be the only distinction.
-- After each incorrect or unclear answer, play a correct pronunciation and allow another
-  attempt. Move on after a correct answer, or after three incorrect or unclear attempts;
-  in the latter case mark the letter for later practice.
-- Unclear or absent speech counts as an incorrect attempt. A microphone,
-  model-service, or playback failure is a system error, not a learner mistake.
-- Do not retain audio recordings. Record attempt metadata and recognized text
-  only.
+- **No retries in v2.** Each item is answered once; a wrong answer immediately
+  shows feedback, then "Next". This keeps every Task7 exercise a plain
+  `Exercise` subclass — no multi-attempt `Activity` state machine.
+- **No microphone in v2 early stages.** The learner listens; the computer speaks. Speech
+  evaluation  move to a later task (see "Later phases").
+- **Health bar.** A session-level health gauge on the right side of the
+  screen, owned by `GameManager`, not by exercises.
+- **Gamified feedback.** Short sounds and visual flashes for correct/incorrect
+  answers, played from `GameManager`.
 
-## Exercise Modes
+## Exercise: Russian Letter Listening (4 options)
 
-The name-speaking and sound-speaking exercise classes support these modes independently:
+For one item:
 
-1. **Ordered**: practice the alphabet from first to last.
-2. **Random**: practice a shuffled set without repeating a letter until the
-   current set has been seen.
-3. **Hard letters**: practice a caller-provided list of letters. Validate the
-   list and report invalid or empty configuration clearly.
+1. Play the Russian letter name (recorded clip preferred; TTS as fallback).
+   **Audio is the only stimulus** — the learner is pre-reading, so showing the
+   name in Russian text would defeat the exercise.
+2. Show 4 candidate **letters** as clickable options (distractors chosen from
+   visually similar Cyrillic glyphs where they exist, e.g. И/Ш, Р/Д). The
+   options display the letters themselves; the learner recognizes the sound,
+   not the written name.
+3. Learner clicks one option (or presses 1–4 / A–D).
+4. Correct → health up, short success sound, positive flash.
+   Incorrect → health down, short error sound, show the correct answer.
+5. "Next" advances to a new letter.
 
-Each class can be enabled or disabled independently. The hard-letter list is explicitly provided in the initial implementation.
-Deriving it automatically from progress is a later enhancement.
+A replay button to hear the letter name again is allowed (does not affect
+health).
 
-## Speech Interaction
+### Audio source
 
-For each letter, apply this flow to both name-speaking and sound-speaking exercise classes:
+- Preferred: curated recorded clips of the 33 letter names (one file per
+  letter).
+- Fallback: Qwen3-TTS or any local TTS, injected via a small provider object.
+- Audio assets must ship with the repo or be generated deterministically;
+  no runtime network dependency for the desktop game.
+- **Fail fast:** if audio initialization fails (no sound card/mixer) or a
+  required asset file is missing, the game crashes with a clear error message
+  at startup or at first use. No fallback paths, no silent skipping — v2
+  assumes a working audio setup.
 
-1. Show its uppercase and lowercase forms and a simple English instruction,
-   such as “Say the letter name” or “Say the letter sound.”
-2. Start a visible `3–2–1` countdown, then begin microphone capture
-   automatically.
-3. Show a left-to-right progress bar while recording, with a maximum duration
-   of 10 seconds. Stop automatically at the limit.
-4. Send the captured audio to the speech evaluator and present one of three
-   outcomes: **correct**, **incorrect**, or **unclear**. Include recognized
-   text and confidence when the provider supplies them.
-5. For incorrect or unclear speech, play the correct pronunciation and retry.
-   Incorrect or unclear results count toward the three-attempt limit.
-6. On the third unsuccessful attempt, show/play the answer, record that the
-   letter needs practice, and continue. On a correct answer, continue
-   immediately.
+## Health Bar
 
-Do not block the Pygame event loop while recording, playing audio, or waiting
-for a model response. Show clear checking/error states. A service or device
-failure must be surfaced to the learner/operator and must not consume an
-answer attempt.
+Session state owned by `GameManager`:
 
-## Architecture and Dependency Injection
+- Starts at 50%.
+- Correct answer: +10% (clamped to 100%).
+- Incorrect answer: −10% (clamped to 0%).
+- Rendered as a vertical bar on the right side, green fill, with a numeric
+  percentage label (never color-only).
+- Reached 100% → "Level complete!" screen; player presses Next or Exit to
+  start/restart a session.
+- Reached 0% → "Try again!" screen; same restart behavior.
 
-Use SOLID principles and dependency injection. Keep the exercise/use-case and
-Russian alphabet data independent of Pygame, OpenAI-compatible clients,
-microphone libraries, and TTS libraries. Define small typed ports/interfaces
-for the dependencies needed by the use case:
+### Endgame framing (learning-first)
 
-- **Audio capture**: start/complete capture with a maximum duration and return
-  an in-memory audio value; do not persist the recording.
-- **Speech evaluation**: accept audio plus the target letter/name and return a
-  validated result (`correct`, `incorrect`, or `unclear`), recognized text,
-  and optional confidence.
-- **Pronunciation audio**: provide a pronunciation for a target letter/name.
-- **Audio playback**: play the returned audio without coupling the use case to
-  a particular UI or sound library.
-- **Progress storage**: record attempts and query the history needed for later
-  hard-letter selection.
+Use the gentle framing: **"Level complete!"** and **"Try again!"** — no
+winner/loser wording. For a Grade 3 learner:
 
-Use Pygame-specific adapters for the first desktop implementation. Keep the
-ports usable by future browser microphone, playback, and UI adapters. The web
-interface itself is out of scope for this task.
+- Both endings present the same restart affordance, so a loss feels like a
+  round, not a failure.
+- The bar is labeled "Progress" (not "Health" or "Lives"), which reads as
+  momentum rather than punishment.
+- On "Try again!", show the letters answered incorrectly this session (up to
+  5) as a "review these" hint, reinforcing learning instead of shame.
 
-Use asynchronous/background work or an equivalent non-blocking mechanism for
-long-running capture, playback, and model calls. Define result/error types
-explicitly; do not convert provider failures into incorrect answers or hide
-them behind success-shaped fallbacks.
+## Data Folder Layout
 
-## Model and Pronunciation Providers
+Binary assets live under a top-level `data/` folder, split by scope:
 
-- Speech recognition/checking uses a locally running OpenAI-compatible API
-  with Gemma 4 12B and audio input.
-- Correct-pronunciation audio comes from curated recordings or Qwen3-TTS, selected through dependency injection.
-- Keep endpoint, model identifiers, and provider configuration outside the
-  exercise logic. Do not hard-code secrets.
-- Validate the model response against the typed result contract before using
-  it. Treat malformed responses and service failures as explicit system
-  errors.
-- Do not send audio to a hosted third party or save it to disk as part of this
-  task.
+```
+data/
+├── effects/                          # Global level: shared by all exercises
+│   ├── correct.wav                   # Success sound (~200–400 ms)
+│   └── incorrect.wav                 # Error sound
+└── exercises/
+    └── russian_listening/            # Exercise level: owned by one exercise
+        ├── audio/                    # Letter-name recordings ({stem}_{variant}.wav)
+        │   ├── letter_a_1.wav        # See "Exercise File Naming Convention" below
+        │   └── ...                   # At least one file per letter
+        └── pictures/                 # Phase 5: picture-matching images
+            └── letter_zh_1.png
+```
 
-## Progress Data
+Rules:
 
-Record an attempt-level event with at least:
+- **Global level** (`data/effects/`): assets used across exercises
+  (health-bar feedback sounds). Used by `GameManager`, not by exercises.
+- **Exercise level** (`data/exercises/<exercise>/`): assets owned by a single
+  exercise.
+- Structured content (alphabet inventory, sound-matching pairs, curated
+  associations) stays in Python data modules (`exercises/*_data.py`), not in
+  `data/` — it carries invariants validated by tests.
+- Fail-fast startup check: required folders and files exist, with clear error
+  messages naming the missing asset.
 
-- timestamp;
-- exercise and sequence mode;
-- letter identity and displayed uppercase/lowercase forms;
-- attempt number;
-- result (`correct`, `incorrect`, `unclear`, or system error);
-- recognized text and confidence when available;
-- capture/evaluation duration when available.
+### Exercise File Naming Convention
 
-Do not record raw audio. Keep this data separate from the existing numeric
-math-attempt format unless the existing logger/reporting code is deliberately
-extended to support text-valued answers without breaking its current format.
-Progress storage must make it possible to build the hard-letter mode from
-history in a later phase.
+Exercise-level assets follow a `{stem}_{variant}.{ext}` format, where
+`{stem}` identifies the learning item (usually the letter) and `{variant}`
+distinguishes multiple files for the same item:
+
+```
+data/exercises/russian_listening/
+├── audio/
+│   ├── letter_a_1.wav          # Recording variation 1 of letter А
+│   ├── letter_a_2.wav          # Recording variation 2 (different speaker)
+│   ├── letter_a_female.wav     # Named variant (e.g. female voice)
+│   ├── letter_a_male.wav       # Named variant (e.g. male voice)
+│   └── letter_b_1.wav
+└── pictures/
+    ├── letter_zh_1.png         # Picture variation 1 for letter Ж
+    ├── letter_zh_2.png         # Picture variation 2 (different image)
+    └── letter_zh_bright.png    # Named variant (e.g. bright style)
+```
+
+Rules for `{variant}`:
+
+- Numeric variants (`_1`, `_2`, …): interchangeable alternatives; the exercise
+  may pick randomly or cycle through them.
+- Named variants (`_female`, `_male`, `_bright`, …): meaningful differences
+  referenced explicitly by the data module.
+- The suffix after the last underscore is always the variant; the stem before
+  it is always the learning item ID.
+- `{ext}` is `wav` for audio, `png`/`jpg` for pictures.
+
+How the exercise resolves variants:
+
+- The Python data module (`russian_alphabet_data.py`) holds the canonical
+  list per letter (e.g. `letter_id="a"`), optionally with an explicit variant
+  preference.
+- If a letter has multiple files, the exercise selects one at random (or via
+  the data module's preference) when generating a question — so repeating the
+  same letter can use a different recording or picture, keeping practice
+  fresh.
+- The fail-fast startup check validates that **at least one** file exists per
+  letter (globs `{stem}_*.{ext}`), and reports which letters have no assets.
+
+This convention applies to all future exercise folders under
+`data/exercises/` (e.g. `data/exercises/russian_word_reading/` for Phase 5
+word pictures), so the convention is documented here once and reused.
+
+## Gamified Feedback
+
+- Short success/error sounds (`data/effects/`, ~200–400 ms) via
+  `pygame.mixer`, played by `GameManager` — exercises stay audio-free.
+- Correct: green flash on the option + rising bar animation.
+- Incorrect: brief red border flash on the option + falling bar animation.
+- Effect sounds must be distinct from letter-name audio (no overlap).
+- Per the fail-fast rule: missing sound files or a broken mixer raise a clear
+  error instead of being skipped.
+
+## Architecture Impact (the only refactor needed)
+
+`GameManager` gains:
+
+1. Health state (`health: float`, update on answer, reset on session start).
+2. Endgame screens (complete / try-again) and restart handling.
+3. Feedback sound/effect playback.
+
+Exercises (`RussianLetterListeningExercise` and any later Task7 exercise) are
+plain `Exercise` subclasses:
+
+- `generate_question()` → new letter + 4 options
+- `validate_guess()` → correctness
+- `handle_click()` / `handle_input()` → option selection
+- `render_question()` / `render_feedback()` → letter display and feedback
+
+No `Activity` abstraction, no input port, no speech ports, no changes to
+`hasattr`-based dispatch. The optional `Activity` support added in the
+activity-branch stays out of this branch.
+
+## Progress Logging
+
+Reuse the existing `ProgressLogger` format:
+
+- `exercise_type` = `russian_letter_listening`
+- `question` = letter identity (e.g. `А/а (а)`)
+- `correct` / `guess` = option text
+- numeric distance/accuracy per existing semantics
+
+No raw audio is ever recorded.
 
 ## Visual and Accessibility Requirements
 
-- Use dark blue for Russian content and dark orange for English content,
-  consistently across exercises.
-- Include visible language labels wherever Russian and English appear together.
-- Do not rely on color alone: retain labels and clear typographic hierarchy.
-- Keep correctness/error feedback visually distinct from the language colors.
-- Ensure the Cyrillic font renders all uppercase and lowercase Russian letters.
-- The countdown and recording progress bar must be visually distinct and
-  understandable without relying only on color.
+- Russian content: dark blue. English instruction text: dark orange.
+  Always include a language label ("Russian", "English"); color is not the
+  only distinction.
+- Health bar: fill height + numeric label; colorblind-safe (green fill with
+  percentage text).
+- Option highlight for the correct answer must differ from the Russian/
+  English content colors.
+- Ensure the bundled font renders all 33 uppercase and lowercase Cyrillic
+  letters (verify during Phase 1).
 
 ## Phased Implementation
 
-### Phase 1: Alphabet Data and Static Exercise
+### Phase 1: Alphabet data + audio + listening exercise
 
-- Add a Russian alphabet data source containing all 33 letters, each with
-  uppercase form, lowercase form, and its Russian letter name.
-- Keep content data separate from rendering and model code.
-- Implement an ordered letter-name exercise with a simple Pygame rendering
-  path. No microphone or model call is required in this phase.
-- Add focused tests for the alphabet inventory, case pairing, and ordered
-  sequence.
-- Establish the port/interface boundaries for future audio capture, evaluation,
-  pronunciation, playback, and progress storage, even though Phase 1 does not
-  implement them.
+- Record or source the 33 letter-name clips into
+  `data/exercises/russian_listening/audio/` using the file naming convention
+  (`letter_a_1.wav`, one or more per letter; TTS is an injectable alternative
+  if recording is not available).
+- Add `data/effects/` with the success/error sound files.
+- Add `exercises/russian_alphabet_data.py`: 33 letters with uppercase,
+  lowercase, and Russian letter name.
+- Add `RussianLetterListeningExercise`: plays the recorded letter name, shows
+  4 letter options. Replay button included.
+- Add `GameManager` health handling (health updates, endgame screens,
+  restart).
+- Tests: alphabet inventory (33 unique letters), case pairing, option
+  generation includes the correct answer, health clamping and endgame
+  transitions; provider selection tested with a fake provider.
 
-**Acceptance criteria**
+Acceptance: learner hears a real recorded letter name and identifies the
+matching letter in the running game. Fail fast with a clear error if audio or
+assets are unavailable.
 
-- Every Russian letter appears exactly once in the 33-item ordered sequence.
-- Each item displays the correct uppercase/lowercase pair and its target name.
-- Russian content uses the Russian color; simple English instructions use the
-  English color.
+### Phase 2: Gamified feedback polish
 
-### Phase 2: Audio Ports and First Speaking Flow
+- Success/error sounds, bar animations, flash effects.
+- "Review these" hint on the try-again screen.
+- Tests: health-driven effect selection (pure logic).
 
-- Define and inject the audio capture, speech evaluation, pronunciation, and
-  playback ports.
-- Implement the Pygame microphone adapter and local OpenAI-compatible Gemma
-  adapter.
-- Add the 3–2–1 countdown, 10-second maximum recording, visible recording-time progress bar,
-  checking state, and three-way evaluation result.
-- Keep capture and network/model work off the Pygame event loop.
+Acceptance: session feels interactive; effects never interfere with the
+exercise loop.
 
-**Acceptance criteria**
+## Exercise Roadmap (after Phase 2)
 
-- The child can record a letter name and receive a validated evaluation result.
-- The UI remains responsive during capture and model evaluation.
-- System errors are visible and do not count as incorrect answers.
-- No audio recording is written to disk.
+These exercises are out of the initial implementation but are part of the
+Task7 curriculum. The Phase 1–2 design must account for them (see
+"Forward-Compatible Design Constraints"), so adding them later does not
+require reworking `GameManager`, the health system, or the exercise base
+contract.
 
-### Phase 3: Feedback, Retry Limit, and Pronunciation
+### Phase 3: Sequence modes for the listening exercise
 
-- Play a correct pronunciation after every incorrect or unclear answer.
-- Support curated recorded clips and an injected Qwen3-TTS provider.
-- Allow at most three incorrect/unclear attempts per letter.
-- Continue after success; after three unsuccessful attempts, mark the letter
-  for later practice and continue.
-- Add structured attempt logging.
+The original plan defined three modes; v2 keeps them all as plain
+`Exercise` subclasses (no retries, so no state machine is needed):
 
-**Acceptance criteria**
+- **Ordered**: practice letters А→Я in order (one item per "Next").
+- **Random**: shuffled set with no repeats until the set is exhausted.
+- **Hard letters**: caller-provided list of letters to practice; invalid or
+  empty configuration raises a clear error. Initially provided manually;
+  history-derived selection comes later.
 
-- Correct answers advance immediately.
-- Wrong/unclear answers play the expected pronunciation and allow another try.
-- The third unsuccessful attempt advances without losing the practice-needed
-  outcome.
-- Provider failures are not logged as learner mistakes.
+Each mode is a constructor parameter or subclass of the listening exercise —
+the health bar, feedback, and logging work unchanged.
 
-### Phase 4: Sequence Modes and Hard-Letter History
+### Phase 4: Russian-to-English sound matching
 
-- Add random practice without repeats within a cycle.
-- Add hard-letter practice from a validated caller-provided list.
-- Use progress data to support a later history-derived hard-letter selector.
-- Make exercise availability configurable so name and sound classes can be
-  enabled or disabled independently.
+- Show a Russian letter next to an English word whose sound matches (e.g.
+  Р / "red"); emphasize the relevant English letter.
+- Only reviewed, curated mappings — no automatic one-to-one assumption
+  between Cyrillic and Latin sounds.
+- Uses the dark-blue Russian / dark-orange English palette with explicit
+  language labels; visually similar glyphs (P/R, S/5, H/N) stay
+  distinguishable by layout and labels.
+- Stimulus stays audio-based where the letter is the target; English word
+  text is readable by the learner.
 
-**Acceptance criteria**
+### Phase 5: Picture matching and short-word reading
 
-- Ordered, random, and explicit hard-letter modes are deterministic under
-  injected randomness and testable without Pygame or model services.
-- Invalid hard-letter configuration produces a clear error.
-- Turning one exercise class off does not disable the others.
+- **Picture matching**: a Russian letter paired with a picture of a Russian
+  word starting with that letter (e.g. Ж → жук). Pictures and word examples
+  live in curated data, separate from exercise logic.
+- **Short-word reading**: a 4–5 letter Russian word with the target letter
+  highlighted; the learner finds/highlights it. Requires the target letter to
+  be locatable without confusing it with feedback colors.
+- Both reuse the health bar, feedback effects, and progress logging.
 
-### Phase 5: Separate Letter-Sound Exercise
+## Forward-Compatible Design Constraints (from the roadmap)
 
-- Add a distinct speaking exercise for letter sounds; do not ask the learner
-  to provide both a letter name and sound in a single response.
-- Support ordered, random, and hard-letter modes independently of the name-speaking class.
-- Keep it independently configurable and reuse the audio, pronunciation, and
-  progress ports.
-- Curate and review sound prompts, including context-sensitive Russian
-  consonant sounds.
+Phase 1–2 implementation must respect these so future exercises slot in:
 
-**Acceptance criteria**
+1. **Exercise selection is data-driven**: the exercise list in
+   `learn_pygame_solid.py` already composes instances; health and feedback
+   must work for any `Exercise` in the list, not just the listening one.
+2. **Health is exercise-agnostic**: `GameManager` reacts to
+   `validate_guess()` results only — no Task7-specific logic in the health
+   code path.
+3. **Content stays in data modules**: alphabet, word lists, picture
+   mappings, and sound-matching pairs live in `exercises/*_data.py` style
+   modules, never hard-coded inside exercise classes.
+4. **Sequence modes are constructor parameters**: ordered/random/hard-letter
+   behavior must be expressible without subclassing the whole exercise
+   hierarchy.
+5. **Logging uses `get_type()`**: every future exercise gets its own
+   `exercise_type` string so history can later feed hard-letter selection.
 
-- Letter-name and letter-sound tasks have distinct prompts and expected
-  answers.
-- Each exercise can be enabled or disabled independently.
+## Later Phases (beyond the roadmap)
 
-### Phase 6: Picture and Word Recognition Exercises
-
-- Add a picture-matching exercise: show a Russian letter and choose the matching picture/word.
-- Add a short Russian-word reading exercise: show a short Russian word (about 4–5 letters) with the target letter
-  highlighted and ask the learner to read it aloud.
-- Keep pictures and word examples in data, separate from exercise logic.
-
-**Acceptance criteria**
-
-- Picture items have a reviewed Russian word/picture association.
-- The target letter is easy to locate without confusing it with feedback
-  colors.
-
-### Phase 7: Russian-to-English Sound Matching
-
-- Show a Russian letter alongside an English word with a curated matching
-  sound; emphasize the relevant English letter.
-- Use the agreed dark-blue Russian / dark-orange English palette and explicit
-  language labels.
-- Do not assume a one-to-one correspondence between Russian and English
-  sounds; include only reviewed mappings.
-
-**Acceptance criteria**
-
-- Every displayed pair has an explicitly defined, reviewed sound relationship.
-- Visually similar Cyrillic and Latin glyphs remain distinguishable by language
-  labels, color, and layout.
-
-### Phase 8: Web-Ready Adapter Boundary
-
-- Demonstrate that the exercise/use-case can use alternate browser audio
-  capture and playback adapters without changes to Russian letter data or
-  learning rules.
-- A full web UI is not required in this task.
-
-**Acceptance criteria**
-
-- Core exercise logic has no direct dependency on Pygame or a specific
-  microphone/model/TTS package.
-- Provider and platform adapters can be replaced through dependency injection.
-
-## Additional Ideas (Not in Initial Implementation)
-
-- Automatically derive hard letters from progress history instead of only using
-  a caller-provided list.
-- Extend the progress reporter to visualize alphabet learning outcomes.
+- **Speaking exercises with microphone** (original Task7 Phase 2): countdown,
+  capture, evaluation port, async work — designed with the ports described in
+  the original document, but no retry limit; one attempt per item. This is
+  the first feature that may require lifecycle work beyond a plain `Exercise`.
+- **History-derived hard letters** from progress data (depends on constraint
+  5 above).
+- **Letter-sound exercises** distinct from letter names (context-sensitive
+  Russian consonant sounds must be curated).
+- **Web-ready adapter boundary** (original Phase 8): alternate browser audio
+  adapters, only if a web interface becomes a real requirement.
 
 ## Testing
 
-- Unit-test alphabet data, sequence modes, response handling, retry limits,
-  and progress event construction without microphone, network, Pygame, or model
-  dependencies.
-- Use fake injected ports for integration tests of countdown/record/check/
-  feedback state transitions.
-- Test correct, incorrect, unclear, malformed model output, microphone failure,
-  and model-service failure paths.
-- Run existing tests to verify that math exercises and reports continue to
-  behave as before.
+- Unit-test alphabet data and option generation without Pygame services.
+- Unit-test health clamping, endgame transitions, and restart with a fake
+  exercise.
+- Run existing tests (`tests/test_double_number_line.py`,
+  `tests/test_activity_port.py` if present on this branch) to verify math
+  exercises still pass.
 
-## Open Decisions for Implementation
+## Open Decisions
 
-- Exact OpenAI-compatible endpoint and audio request/response format.
-- The reviewed canonical Russian letter-name and sound content, including
-  accepted pronunciation variants.
-- Which recorded pronunciation assets are available and their licensing/source.
-- The precise threshold or policy for interpreting model confidence; the
-  evaluator must return the three-way result and confidence where available.
-- How history-derived hard letters are selected (for example, minimum attempt
-  count and success-rate threshold).
-- Which letter should be shown first in ordered mode.
-- Exact dark-blue and dark-orange RGB or hex color values.
-- What happens when a learner repeats the same letter incorrectly in the same
-  practice session.
-- Whether the learner can cancel or repeat a recording before the 10-second
-  maximum.
+- Source and licensing of the 33 recorded letter-name clips.
+- Whether health deltas differ per difficulty (letter vs. similar-glyph sets).
+- Curation process and review criteria for sound-matching pairs (Phase 4)
+  and picture/word associations (Phase 5).
