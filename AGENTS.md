@@ -37,6 +37,8 @@ learn-fractions/
 │   ├── multiplication_exercise_num.py
 │   └── double_number_line_exercise.py
 ├── reports/                # Generated reports
+├── tests/                  # Test scripts (test_*.py)
+├── spec/                   # Task specs and TODO.md
 ├── main.py                 # CLI entry point
 ├── learn_pygame_solid.py   # Main Pygame application
 ├── requirements.txt        # Python dependencies
@@ -59,7 +61,7 @@ python main.py --report --log-file progress_pygame.log --output-dir reports
 ### Testing
 ```bash
 # Test specific exercise
-python test_double_number_line.py
+python tests/test_double_number_line.py
 
 # Run game with specific exercises
 python learn_pygame_solid.py
@@ -150,7 +152,7 @@ pip install -r requirements.txt
 python learn_pygame_solid.py
 
 # Run specific test
-python test_double_number_line.py
+python tests/test_double_number_line.py
 
 # Generate reports
 python main.py --report
