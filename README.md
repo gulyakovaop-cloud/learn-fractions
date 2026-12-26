@@ -93,7 +93,7 @@
     1. **Activate the virtual environment** (see above)
     2. Run specific test files:
     ```bash
-    python test_double_number_line.py
+    python tests/test_double_number_line.py
     ```
 
     ## Requirements
