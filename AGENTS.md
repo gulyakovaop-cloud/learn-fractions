@@ -1,5 +1,13 @@
 # Development Agent Guidelines
 
+## Language Convention
+
+- The user and the agent talk in **English** (the user has no Russian keyboard
+  and refers to Russian text by close English words by meaning).
+- Docs, comments, and spec files are written in **English**.
+- **Russian** is used only inside exercises (sentences, distractors) and in
+  lesson-specific comments when needed.
+
 ## Development Environment Setup
 
 ### Virtual Environment Activation
