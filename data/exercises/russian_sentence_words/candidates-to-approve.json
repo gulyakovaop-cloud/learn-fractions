@@ -1665,7 +1665,7 @@
       "пил",
       "тапки"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0092",
@@ -1701,7 +1701,7 @@
       "тапки",
       "окно"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0094",
@@ -1903,7 +1903,7 @@
       "табуретку",
       "тапки"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0105",
@@ -1937,7 +1937,7 @@
       "диван",
       "кактус"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0107",
@@ -2018,7 +2018,7 @@
       "диван",
       "торт"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0111",
@@ -2093,7 +2093,7 @@
       "тапки",
       "окно"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0115",
@@ -2170,7 +2170,7 @@
       "тапки",
       "стул"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0119",
@@ -2205,7 +2205,7 @@
       "кактус",
       "тапки"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0121",
@@ -2247,7 +2247,7 @@
       "табуретку",
       "стул"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0123",
@@ -2302,7 +2302,7 @@
       "торт",
       "смотрел"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0126",
@@ -2468,7 +2468,7 @@
       "окно",
       "тапки"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0135",
@@ -2598,7 +2598,7 @@
       "пил",
       "стул"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0142",
@@ -2691,7 +2691,7 @@
       "торт",
       "табуретку"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0147",
@@ -2802,7 +2802,7 @@
       "смотрел",
       "торт"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0153",
@@ -3033,7 +3033,7 @@
       "ведро",
       "торт"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0166",
@@ -3137,7 +3137,7 @@
       "стул",
       "тапки"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0172",
@@ -3338,7 +3338,7 @@
       "кактус",
       "табуретку"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0183",
@@ -3653,7 +3653,7 @@
       "табуретку",
       "ведро"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0200",
@@ -3857,7 +3857,7 @@
       "окно",
       "торт"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0211",
@@ -4038,7 +4038,7 @@
       "тапки",
       "пил"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0221",
@@ -4243,7 +4243,7 @@
       "табуретку",
       "окно"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0232",
@@ -4278,7 +4278,7 @@
       "ведро",
       "диван"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0234",
@@ -4463,7 +4463,7 @@
       "смотрел",
       "ведро"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0244",
@@ -4480,7 +4480,7 @@
       "торт",
       "диван"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0245",
@@ -4622,7 +4622,7 @@
       "диван",
       "торт"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0253",
@@ -4683,7 +4683,7 @@
       "ведро",
       "торт"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0256",
@@ -4700,7 +4700,7 @@
       "табуретку",
       "кактус"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0257",
@@ -4835,7 +4835,7 @@
       "окно",
       "торт"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0264",
@@ -4852,7 +4852,7 @@
       "ведро",
       "табуретку"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0265",
@@ -4925,7 +4925,7 @@
       "тапки",
       "смотрел"
     ],
-    "status": "draft"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0269",
