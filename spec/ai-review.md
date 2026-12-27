@@ -10,8 +10,9 @@ Review draft sentences extracted from kids books and ensure each has:
 ## Status Values
 
 - `draft` — not yet reviewed
-- `ai-review-accepted` — passed review, ready for promotion to sentences.json
-- `ai-review-discarded` — failed review, needs manual correction or removal
+- `ai-review-accepted` — passed AI review, waiting for user approval
+- `ai-review-discarded` — failed AI review, needs manual correction or removal
+- `user-accepted` — user approved, promoted to sentences.json
 
 ## Review Criteria
 
