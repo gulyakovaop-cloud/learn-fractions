@@ -30,3 +30,5 @@ Fractions how we call top/bottom parts - what is value of numerator/denominator/
 Fraction names (ask in words): halves, thirds, quarters, Fourths, Fifths, Sixths, Eighths, Tenths
 Learn days of week, months, seasons - orders: next, previous, Month -> season. season -> month
 Name time on the clocks. Compare time. Timehow to say in words
+
+Russian MissingLetter exercise (after Task7 phases 3–5): sliding window of 5 consecutive alphabet letters, one letter removed, pick the missing one (see spec/TASK7-RussianAlphabetReading.md, Phase 6)

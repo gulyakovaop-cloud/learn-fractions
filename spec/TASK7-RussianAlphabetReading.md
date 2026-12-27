@@ -303,6 +303,45 @@ Phase 1–2 implementation must respect these so future exercises slot in:
 5. **Logging uses `get_type()`**: every future exercise gets its own
    `exercise_type` string so history can later feed hard-letter selection.
 
+### Phase 6: MissingLetter (next slot after Phase 5)
+
+Recall-the-alphabet exercise built on windows of the ordered letter list.
+
+**Mechanics:**
+
+- Keep the ordered list of the 33 correct Russian letters (А→Я) from
+  `russian_alphabet_data.py`.
+- Pick a **sliding window** of 5 consecutive letters: a starting index
+  chooses the window (e.g. start at 1 → letters 1–5, start at 2 → letters
+  2–6, start at 3 → letters 3–7, ...).
+- Show the 5 letters in order with exactly one letter removed; the learner
+  answers which letter is missing.
+- Answer options: 1 correct (the missing letter) + 3 distractor letters
+  chosen from outside the current 5-letter window.
+
+**Question universe:**
+
+- The question universe is **just the list of letters** (the picker
+  framework picks a letter, not a window). The window is only a temporary
+  presentation detail generated for that letter and is not part of the
+  universe.
+- After a correct answer, move on to a different letter — in whichever
+  window it happens to appear.
+- If the answer is wrong, the same letter is asked again, but with a
+  freshly generated, different window (slightly shifted left or right), so
+  the learner practices the letter rather than memorizing one layout.
+
+**Design notes:**
+
+- Follows the existing forward-compatible constraints: the window/picker
+  logic lives in a data/helper module, not hard-coded in the exercise
+  class; `get_type()` returns its own `exercise_type` string so history can
+  later drive letter selection; health bar, feedback, and logging are
+  reused unchanged.
+- Window generation must tolerate letters near the alphabet edges (first/
+  last positions) by clamping or wrapping the window start so all 5 slots
+  are always filled.
+
 ## Later Phases (beyond the roadmap)
 
 - **Speaking exercises with microphone** (original Task7 Phase 2): countdown,
