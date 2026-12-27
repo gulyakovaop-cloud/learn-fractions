@@ -605,7 +605,7 @@
       "стул",
       "табуретку"
     ],
-    "status": "promoted-to-sentences"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0034",
@@ -730,7 +730,7 @@
       "смотрел",
       "табуретку"
     ],
-    "status": "promoted-to-sentences"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0041",
@@ -784,7 +784,7 @@
       "торт",
       "пил"
     ],
-    "status": "promoted-to-sentences"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0044",
@@ -1038,7 +1038,7 @@
       "окно",
       "пил"
     ],
-    "status": "promoted-to-sentences"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0058",
@@ -1094,7 +1094,7 @@
       "кактус",
       "табуретку"
     ],
-    "status": "promoted-to-sentences"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0061",
@@ -1208,7 +1208,7 @@
       "стул",
       "торт"
     ],
-    "status": "promoted-to-sentences"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0067",
@@ -1279,7 +1279,7 @@
       "табуретку",
       "торт"
     ],
-    "status": "promoted-to-sentences"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0071",
@@ -1429,7 +1429,7 @@
       "торт",
       "стул"
     ],
-    "status": "promoted-to-sentences"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0079",
@@ -1555,7 +1555,7 @@
       "диван",
       "кактус"
     ],
-    "status": "promoted-to-sentences"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0086",
@@ -1647,7 +1647,7 @@
       "диван",
       "кактус"
     ],
-    "status": "promoted-to-sentences"
+    "status": "ai-review-accepted"
   },
   {
     "id": "d0091",
