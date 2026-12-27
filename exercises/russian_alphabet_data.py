@@ -36,7 +36,7 @@ class RussianLetter:
 
 
 # The 33 Russian letters in standard order
-# Note: Ё (ё) is included as the 7th letter, making 33 total
+# Note: Ё (ё) is the 7th letter (after Е), making 33 total
 RUSSIAN_ALPHABET: List[RussianLetter] = [
     RussianLetter("a", "А", "а", "А"),
     RussianLetter("b", "Б", "б", "Бэ"),
@@ -44,6 +44,7 @@ RUSSIAN_ALPHABET: List[RussianLetter] = [
     RussianLetter("g", "Г", "г", "Гэ"),
     RussianLetter("d", "Д", "д", "Дэ"),
     RussianLetter("e", "Е", "е", "Е"),
+    RussianLetter("yo", "Ё", "ё", "Ё"),
     RussianLetter("zh", "Ж", "ж", "Жэ"),
     RussianLetter("z", "З", "з", "Зэ"),
     RussianLetter("i", "И", "и", "И"),
@@ -70,7 +71,6 @@ RUSSIAN_ALPHABET: List[RussianLetter] = [
     RussianLetter("e_ery", "Э", "э", "Э"),
     RussianLetter("yu", "Ю", "ю", "Ю"),
     RussianLetter("ya", "Я", "я", "Я"),
-    RussianLetter("yo", "Ё", "ё", "Ё"),
 ]
 
 # Create lookup dictionaries for fast access

@@ -9,6 +9,8 @@ from exercises.advanced_fraction_comparison_exercise import AdvancedFractionComp
 from exercises.multiplication_exercise import MultiplicationExercise
 from exercises.double_number_line_exercise import DoubleNumberLineExercise
 from exercises.russian_letter_listening_exercise import RussianLetterListeningExercise
+from exercises.russian_missing_letter_exercise import RussianMissingLetterExercise
+from exercises.russian_sentence_words_exercise import RussianSentenceWordsExercise
 
 
 def main():
@@ -61,6 +63,10 @@ def main():
         
         # Task 7: Russian alphabet exercises
         RussianLetterListeningExercise(),
+        RussianMissingLetterExercise(),
+
+        # Task 10: Russian sentence words (which word is missing?)
+        RussianSentenceWordsExercise(),
     ]
 
     # Create game manager (default picker: RoundRobinStrategy)
