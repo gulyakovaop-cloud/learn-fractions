@@ -169,8 +169,15 @@ class MultiplicationExercise(Exercise):
                 text_surf = small_font.render(line, True, self.colors['text'])
                 screen.blit(text_surf, (50, self.GRID_START_Y + self.GRID_HEIGHT + 50 + i * 25))
 
-    def handle_click(self, pos: tuple) -> Any:
-        """Handle mouse click on the grid."""
+    def handle_input(self, event) -> Any:
+        """Handle a Normalized Event (see core/events.py).
+
+        Clicks on the grid toggle a cell; the current clicked count is
+        returned as the guess.
+        """
+        if event[0] != "click":
+            return None
+        pos = (event[1], event[2])
         for cell in self.cells:
             if cell.rect.collidepoint(pos):
                 # Toggle cell selection

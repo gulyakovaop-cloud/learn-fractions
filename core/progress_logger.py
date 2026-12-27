@@ -41,3 +41,16 @@ class ProgressLogger:
                 f.write(log_entry)
         except Exception as e:
             print(f"Error logging progress: {e}")
+
+    def log_warning(self, message: str) -> None:
+        """
+        Record a warning (e.g. unrecognized input) without treating it as
+        an attempt. Prefixed with '#' so attempt parsers can skip the line.
+        """
+        print(f"Warning: {message}")
+        timestamp = datetime.datetime.now().isoformat()
+        try:
+            with open(self.log_file, 'a', encoding='utf-8') as f:
+                f.write(f"# WARNING {timestamp}, {message}\n")
+        except Exception as e:
+            print(f"Error logging warning: {e}")

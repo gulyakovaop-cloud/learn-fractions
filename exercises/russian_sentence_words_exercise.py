@@ -41,7 +41,6 @@ class RussianSentenceWordsExercise(Exercise):
         self._correct_answer: Optional[str] = None
         self._options: List[str] = []
         self._option_rects: List[Tuple[int, int, int, int]] = []  # (x, y, w, h)
-        self.guess_made = False  # GameManager gates repeat guesses with this flag
 
         # Layout constants (tuple-based for Task 8 compatibility)
         self.OPTION_WIDTH = 160
@@ -72,7 +71,6 @@ class RussianSentenceWordsExercise(Exercise):
         self._correct_answer = self._current_sentence.hidden_word
         self._options = list(self._current_sentence.options())
         random.shuffle(self._options)
-        self.guess_made = False
 
         self._calculate_option_layout()
 
@@ -100,32 +98,23 @@ class RussianSentenceWordsExercise(Exercise):
     def get_type(self) -> str:
         return "russian_sentence_words"
 
-    def handle_click(self, mouse_pos: Tuple[int, int]) -> Optional[Any]:
-        """Handle mouse click on an option. Returns the selected word or None."""
-        if self.guess_made:
-            return None
-
-        mouse_x, mouse_y = mouse_pos
-        for i, (x, y, w, h) in enumerate(self._option_rects):
-            if x <= mouse_x <= x + w and y <= mouse_y <= y + h:
-                return self._options[i]
-        return None
-
     def handle_input(self, event) -> Optional[Any]:
-        """Handle keyboard input (1-4 keys). Returns selected word or None."""
-        if self.guess_made or event.type != pygame.KEYDOWN:
+        """Handle a Normalized Event (see core/events.py).
+
+        Returns the selected word or None.
+        """
+        if event[0] == "click":
+            _, mouse_x, mouse_y = event
+            for i, (x, y, w, h) in enumerate(self._option_rects):
+                if x <= mouse_x <= x + w and y <= mouse_y <= y + h:
+                    return self._options[i]
             return None
 
-        key_to_index = {
-            pygame.K_1: 0,
-            pygame.K_2: 1,
-            pygame.K_3: 2,
-            pygame.K_4: 3,
-        }
-        if event.key in key_to_index:
-            index = key_to_index[event.key]
-            if index < len(self._options):
+        if event[0] == "select":
+            index = event[1] - 1
+            if 0 <= index < len(self._options):
                 return self._options[index]
+
         return None
 
     def render_question(self, screen, fonts: dict) -> None:

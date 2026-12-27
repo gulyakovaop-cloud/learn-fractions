@@ -76,7 +76,10 @@ python learn_pygame_solid.py
    - `generate_question()` - returns (question_text, correct_answer)
    - `validate_guess(guess)` - returns (is_correct, accuracy_score)
    - `get_type()` - returns exercise type string
-   - Optional: `render_question()`, `render_feedback()`, `handle_click()`
+   - `handle_input(event)` - the single input interface: receives Normalized Events
+     (`("click", x, y)`, `("select", n)`, `("confirm",)` — see `core/events.py` and
+     `GLOSSARY.md`) and returns a guess or None. Never accept pygame events.
+   - Optional: `render_question()`, `render_feedback()`
 4. Add import to `exercises/__init__.py`
 5. Add instance to exercise list in `learn_pygame_solid.py`
 
@@ -84,7 +87,7 @@ python learn_pygame_solid.py
 - Use consistent color scheme (BLACK, WHITE, RED, BLUE, GREEN, GRAY)
 - Follow existing coordinate system (800x600 screen)
 - Use fonts dictionary from GameManager
-- Implement proper mouse interaction via `handle_click()` method
+- Implement input via `handle_input()` with Normalized Events; GameManager owns guess gating (do not track `guess_made` per exercise)
 - Provide clear visual feedback
 
 ### Testing Guidelines

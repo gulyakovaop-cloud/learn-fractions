@@ -6,6 +6,7 @@ from typing import List, Any, Optional
 import pygame
 
 from core.exercise import Exercise
+from core.events import translate
 from core.picker import RoundRobinStrategy
 from core.progress_logger import ProgressLogger
 
@@ -78,9 +79,6 @@ class GameManager:
         self.guess = None
         self.accuracy = 0.0
         self.start_time = datetime.datetime.now()
-        # Sync per-exercise flag when the exercise tracks guesses itself
-        if hasattr(self.current_exercise, 'guess_made'):
-            self.current_exercise.guess_made = False
         self._play_current_audio()
 
     def _play_current_audio(self) -> None:
@@ -88,7 +86,7 @@ class GameManager:
         exercise = self.current_exercise
         if exercise is None:
             return
-        if hasattr(exercise, 'play_audio'):
+        if getattr(exercise, 'play_audio', None):
             try:
                 exercise.play_audio(self.platform_context)
             except Exception as e:
@@ -147,8 +145,6 @@ class GameManager:
 
         self.guess_made = True
         self.guess = guess
-        if hasattr(self.current_exercise, 'guess_made'):
-            self.current_exercise.guess_made = True
         return self.accuracy
 
     def _update_health(self, is_correct: bool, guess: Any) -> None:
@@ -227,21 +223,39 @@ class GameManager:
         """
         Handle input events (mouse and keyboard).
 
+        Platform events are translated to Normalized Events at this edge
+        (see core/events.py); exercises only ever see Normalized Events.
+
         Args:
-            event: Pygame event
+            event: Platform-native event
 
         Returns:
             True if the event was handled
         """
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            return self._handle_mouse_click(event.pos[0], event.pos[1])
-        elif event.type == pygame.KEYDOWN:
-            return self._handle_keydown(event)
+        normalized = translate(event)
+        if normalized is None:
+            # Only learner input that exercises could not act on is worth
+            # a warning; platform noise (device/window events) is ignored.
+            if getattr(event, 'type', None) in (pygame.MOUSEBUTTONDOWN,
+                                                pygame.KEYDOWN):
+                self.logger.log_warning(f"unrecognized input: {event}")
+            return False
+
+        if normalized[0] == "click":
+            return self._handle_click(normalized[1], normalized[2])
+        if normalized[0] == "confirm":
+            return self._handle_confirm()
+        if normalized[0] == "select" and not self.guess_made:
+            if self.current_exercise is not None:
+                guess = self.current_exercise.handle_input(normalized)
+                if guess is not None:
+                    self.make_guess(guess)
+                    return True
         return False
 
-    def _handle_mouse_click(self, mouse_x: int, mouse_y: int) -> bool:
+    def _handle_click(self, mouse_x: int, mouse_y: int) -> bool:
         """
-        Handle mouse click events.
+        Handle a click Normalized Event.
 
         Args:
             mouse_x, mouse_y: Mouse coordinates
@@ -268,63 +282,26 @@ class GameManager:
                 self.next_question()
                 return True
 
-        # Check if click is in exercise area (delegate to current exercise if it has click handling)
+        # Delegate to the current exercise's single input interface
         if not self.guess_made and self.current_exercise:
-            # For exercises with custom click handling (like fraction comparison)
-            if hasattr(self.current_exercise, 'handle_click'):
-                guess = self.current_exercise.handle_click((mouse_x, mouse_y))
-                if guess is not None:
-                    self.make_guess(guess)
-                    return True
-            # For exercises with unified input handling (like advanced fraction comparison)
-            elif hasattr(self.current_exercise, 'handle_input'):
-                # Create a mouse event and pass it to the exercise
-                mouse_event = pygame.event.Event(pygame.MOUSEBUTTONDOWN, {'pos': (mouse_x, mouse_y)})
-                guess = self.current_exercise.handle_input(mouse_event)
-                if guess is not None:
-                    self.make_guess(guess)
-                    return True
-            # For number line exercise
-            elif hasattr(self.current_exercise, 'get_click_position'):
-                line_start_x = getattr(self.current_exercise, 'LINE_START_X', 100)
-                line_end_x = getattr(self.current_exercise, 'LINE_END_X', 700)
-                if line_start_x <= mouse_x <= line_end_x:
-                    guess_value = self.current_exercise.get_click_position(mouse_x)
-                    self.make_guess(guess_value)
-                    return True
+            guess = self.current_exercise.handle_input(("click", mouse_x, mouse_y))
+            if guess is not None:
+                self.make_guess(guess)
+                return True
 
         return False
 
-    def _handle_keydown(self, event) -> bool:
-        """
-        Handle keyboard input.
-
-        Args:
-            event: Pygame KEYDOWN event
-
-        Returns:
-            True if the key was handled
-        """
-        # Handle endgame restart with space or enter
+    def _handle_confirm(self) -> bool:
+        """Handle a confirm (Space/Enter) Normalized Event."""
         if self.endgame_state:
-            if event.key == pygame.K_SPACE or event.key == pygame.K_RETURN:
-                self.reset_session()
-                self.next_question()
-                return True
-            return False
+            self.reset_session()
+            self.next_question()
+            return True
 
         if self.guess_made:
-            # Check for next question key
-            if event.key == pygame.K_SPACE or event.key == pygame.K_RETURN:
-                self.next_question()
-                return True
-        else:
-            # Let current exercise handle keyboard input
-            if self.current_exercise and hasattr(self.current_exercise, 'handle_input'):
-                guess = self.current_exercise.handle_input(event)
-                if guess is not None:
-                    self.make_guess(guess)
-                    return True
+            self.next_question()
+            return True
+
         return False
 
     def _draw_exercise_type_title(self, exercise_type: str):

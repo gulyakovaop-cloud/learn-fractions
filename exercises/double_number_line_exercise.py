@@ -133,11 +133,23 @@ class DoubleNumberLineExercise(Exercise):
     # Input handling
     # ------------------------------------------------------------------
 
-    def handle_click(self, pos: Tuple[int, int]) -> Any:
-        """Process a click on one of the answer options."""
-        for i, rect in enumerate(self._option_rects()):
-            if rect.collidepoint(pos):
-                return i
+    def handle_input(self, event) -> Any:
+        """Handle a Normalized Event (see core/events.py).
+
+        Returns the selected option index (0-3) or None.
+        """
+        if event[0] == "click":
+            pos = (event[1], event[2])
+            for i, rect in enumerate(self._option_rects()):
+                if rect.collidepoint(pos):
+                    return i
+            return None
+
+        if event[0] == "select":
+            index = event[1] - 1
+            if 0 <= index < 4:
+                return index
+
         return None
 
     def _option_rects(self) -> List[pygame.Rect]:

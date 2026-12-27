@@ -47,7 +47,6 @@ class RussianLetterListeningExercise(Exercise):
         self._option_rects: List[Tuple[int, int, int, int]] = []  # (x, y, w, h) tuples
         self._audio_loaded: Dict[str, str] = {}  # letter_id -> clip_path
         self._current_clip_path: Optional[str] = None
-        self.guess_made = False  # Tracked per-exercise so GameManager can gate repeat guesses
         
         # Set up audio directory
         if audio_base_dir is None:
@@ -120,8 +119,7 @@ class RussianLetterListeningExercise(Exercise):
         # Combine and shuffle options
         self._options = distractors + [self._current_letter]
         random.shuffle(self._options)
-        self.guess_made = False
-        
+
         # Calculate option positions (2x2 grid)
         self._calculate_option_layout()
         
@@ -183,56 +181,28 @@ class RussianLetterListeningExercise(Exercise):
         """Return the exercise type identifier."""
         return "russian_letter_listening"
     
-    def handle_click(self, mouse_pos: Tuple[int, int]) -> Optional[Any]:
-        """
-        Handle mouse click on an option.
-        
-        Args:
-            mouse_pos: (x, y) mouse coordinates
-        
-        Returns:
-            Selected RussianLetter or None if click was not on an option
-        """
-        if self.guess_made:
-            return None
-        
-        mouse_x, mouse_y = mouse_pos
-        
-        for i, (x, y, w, h) in enumerate(self._option_rects):
-            if x <= mouse_x <= x + w and y <= mouse_y <= y + h:
-                return self._options[i]
-        
-        return None
-    
     def handle_input(self, event) -> Optional[Any]:
         """
-        Handle keyboard input (1-4 keys for options).
-        
+        Handle a Normalized Event (see core/events.py).
+
         Args:
-            event: Pygame KEYDOWN event
-        
+            event: ("click", x, y) or ("select", n) tuple
+    
         Returns:
             Selected RussianLetter or None
         """
-        if self.guess_made:
+        if event[0] == "click":
+            _, mouse_x, mouse_y = event
+            for i, (x, y, w, h) in enumerate(self._option_rects):
+                if x <= mouse_x <= x + w and y <= mouse_y <= y + h:
+                    return self._options[i]
             return None
-        
-        if event.type != pygame.KEYDOWN:
-            return None
-        
-        # Map number keys 1-4 to options
-        key_to_index = {
-            pygame.K_1: 0,
-            pygame.K_2: 1,
-            pygame.K_3: 2,
-            pygame.K_4: 3,
-        }
-        
-        if event.key in key_to_index:
-            index = key_to_index[event.key]
-            if index < len(self._options):
+
+        if event[0] == "select":
+            index = event[1] - 1
+            if 0 <= index < len(self._options):
                 return self._options[index]
-        
+
         return None
     
     def render_question(self, screen, fonts: dict) -> None:

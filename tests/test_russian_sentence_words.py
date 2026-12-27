@@ -182,15 +182,11 @@ class TestSentenceWordsExerciseLogic(unittest.TestCase):
         self.assertEqual(ex._current_sentence.sentence_id, target.sentence_id)
         self.assertEqual(ex._correct_answer, target.hidden_word)
 
-    def test_guess_made_flag_reset_on_new_question(self):
+    def test_click_outside_options_is_not_a_guess(self):
         ex = self._exercise()
         ex.generate_question()
-        ex.guess_made = True
-        ex.generate_question()
-        self.assertFalse(ex.guess_made)
-        # Clicks are ignored once a guess has been made
-        ex.guess_made = True
-        self.assertIsNone(ex.handle_click((0, 0)))
+        # GameManager owns guess gating; the exercise just answers events
+        self.assertIsNone(ex.handle_input(("click", 0, 0)))
 
 
 if __name__ == '__main__':

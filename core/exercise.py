@@ -39,6 +39,24 @@ class Exercise(ABC):
         """
         pass
 
+    def handle_input(self, event: Any) -> Any:
+        """
+        Handle a Normalized Event (see core/events.py) and return a guess.
+
+        The single input interface: exercises receive platform-free events
+        - ("click", x, y), ("select", n), ("confirm",) - and return the
+        learner's guess for the current question, or None if the event is
+        not an answer (click outside options, unhandled selection, etc).
+        GameManager gates repeat guesses; exercises need not track that.
+
+        Args:
+            event: A Normalized Event tuple
+
+        Returns:
+            The guess, or None if this event is not an answer
+        """
+        return None
+
     def get_question_universe(self) -> Optional[List]:
         """
         Return all questions this exercise can ask (TASK9).

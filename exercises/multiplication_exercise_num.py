@@ -126,11 +126,23 @@ class MultiplicationExerciseNum(Exercise):
             text_surf = font.render(text, True, color)
             screen.blit(text_surf, (400 - text_surf.get_width() // 2, 360))
 
-    def handle_click(self, pos: tuple) -> Any:
-        """Return selected answer based on mouse click."""
-        for i, value in enumerate(self.options):
-            if self._get_option_rect(i).collidepoint(pos):
-                return value
+    def handle_input(self, event) -> Any:
+        """Handle a Normalized Event (see core/events.py).
+
+        Returns the selected answer or None.
+        """
+        if event[0] == "click":
+            pos = (event[1], event[2])
+            for i, value in enumerate(self.options):
+                if self._get_option_rect(i).collidepoint(pos):
+                    return value
+            return None
+
+        if event[0] == "select":
+            index = event[1] - 1
+            if 0 <= index < len(self.options):
+                return self.options[index]
+
         return None
 
     # ---------- Helpers ----------

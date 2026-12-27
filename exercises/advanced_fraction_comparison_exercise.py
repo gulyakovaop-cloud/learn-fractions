@@ -117,23 +117,22 @@ class AdvancedFractionComparisonExercise(Exercise):
         self._draw_result_text(screen, fonts, guess == correct)
 
     def handle_input(self, event) -> Any:
-        """Handle keyboard or mouse input for multiple choice selection."""
+        """Handle a Normalized Event (see core/events.py).
+
+        Options 3 and 4 ("c"/"d") are invalid selections for this exercise
+        and are flagged as such instead of returned.
+        """
         # Reset invalid selection flag
         self.invalid_selection = False
 
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_a:
-                return self._get_option_value(0)
-            elif event.key == pygame.K_b:
-                return self._get_option_value(1)
-            elif event.key == pygame.K_c:
+        if event[0] == "click":
+            return self._handle_mouse_click((event[1], event[2]))
+
+        if event[0] == "select":
+            if event[1] in (3, 4):
                 self.invalid_selection = True
-                return self._get_option_value(2)
-            elif event.key == pygame.K_d:
-                self.invalid_selection = True
-                return self._get_option_value(3)
-        elif event.type == pygame.MOUSEBUTTONDOWN:
-            return self._handle_mouse_click(event.pos)
+                return None
+            return self._get_option_value(event[1] - 1)
 
         return None
 
