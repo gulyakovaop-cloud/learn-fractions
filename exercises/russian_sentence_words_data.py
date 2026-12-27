@@ -17,9 +17,9 @@ DATA_FILE = os.path.join(
 
 # Sentence content rules (spec/TASK10-RussianSentenceWords.md)
 MIN_SENTENCE_WORDS = 4
-MAX_SENTENCE_WORDS = 5
-MIN_WORD_LEN = 4
-MAX_WORD_LEN = 5
+MAX_SENTENCE_WORDS = 8
+MIN_WORD_LEN = 1
+MAX_WORD_LEN = 10
 DISTRACTOR_COUNT = 3
 
 

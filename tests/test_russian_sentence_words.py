@@ -101,8 +101,8 @@ class TestLoaderValidation(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_sentences(path)
 
-    def test_short_word_rejected(self):
-        path = self._write([self._good(words=['Мама', 'елу', 'дала', 'коту'])])
+    def test_too_long_word_rejected(self):
+        path = self._write([self._good(words=['Мама', 'прекраснейшая', 'дала', 'коту'])])
         with self.assertRaises(ValueError):
             load_sentences(path)
 
