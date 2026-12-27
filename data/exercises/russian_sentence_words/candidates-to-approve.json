@@ -49,7 +49,7 @@
       "тапки",
       "ел"
     ],
-    "status": "ai-review-accepted"
+    "status": "ai-review-discarded"
   },
   {
     "id": "d0004",
@@ -103,7 +103,7 @@
       "пил",
       "тапки"
     ],
-    "status": "ai-review-accepted"
+    "status": "ai-review-discarded"
   },
   {
     "id": "d0007",
@@ -121,7 +121,7 @@
       "тапки",
       "спал"
     ],
-    "status": "ai-review-accepted"
+    "status": "ai-review-discarded"
   },
   {
     "id": "d0008",
@@ -191,7 +191,7 @@
       "бегал",
       "спал"
     ],
-    "status": "ai-review-accepted"
+    "status": "ai-review-discarded"
   },
   {
     "id": "d0012",
@@ -323,7 +323,7 @@
       "табуретку",
       "летел"
     ],
-    "status": "ai-review-accepted"
+    "status": "ai-review-discarded"
   },
   {
     "id": "d0019",
@@ -362,7 +362,7 @@
       "окно",
       "ел"
     ],
-    "status": "ai-review-accepted"
+    "status": "ai-review-discarded"
   },
   {
     "id": "d0021",
