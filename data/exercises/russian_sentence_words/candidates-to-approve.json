@@ -14,7 +14,7 @@
       "кактус",
       "табуретку"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0002",
@@ -32,7 +32,7 @@
       "пил",
       "ведро"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0003",
@@ -66,7 +66,7 @@
       "кактус",
       "табуретку"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0005",
@@ -85,7 +85,7 @@
       "зима",
       "кактус"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0006",
@@ -139,7 +139,7 @@
       "пил",
       "окно"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0009",
@@ -156,7 +156,7 @@
       "думал",
       "тапки"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0010",
@@ -174,7 +174,7 @@
       "ведро",
       "летел"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0011",
@@ -210,7 +210,7 @@
       "ведро",
       "пил"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0013",
@@ -228,7 +228,7 @@
       "думал",
       "ел"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0014",
@@ -249,7 +249,7 @@
       "спал",
       "стул"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0015",
@@ -266,7 +266,7 @@
       "ел",
       "кактус"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0016",
@@ -286,7 +286,7 @@
       "диван",
       "бегал"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0017",
@@ -305,7 +305,7 @@
       "торт",
       "ел"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0018",
@@ -343,7 +343,7 @@
       "бегал",
       "ведро"
     ],
-    "status": "ai-review-accepted"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0020",
@@ -605,7 +605,7 @@
       "стул",
       "табуретку"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0034",
@@ -730,7 +730,7 @@
       "смотрел",
       "табуретку"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0041",
@@ -784,7 +784,7 @@
       "торт",
       "пил"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0044",
@@ -1038,7 +1038,7 @@
       "окно",
       "пил"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0058",
@@ -1094,7 +1094,7 @@
       "кактус",
       "табуретку"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0061",
@@ -1208,7 +1208,7 @@
       "стул",
       "торт"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0067",
@@ -1279,7 +1279,7 @@
       "табуретку",
       "торт"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0071",
@@ -1429,7 +1429,7 @@
       "торт",
       "стул"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0079",
@@ -1555,7 +1555,7 @@
       "диван",
       "кактус"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0086",
@@ -1647,7 +1647,7 @@
       "диван",
       "кактус"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0091",
@@ -1665,7 +1665,7 @@
       "пил",
       "тапки"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0092",
@@ -1701,7 +1701,7 @@
       "тапки",
       "окно"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0094",
@@ -1903,7 +1903,7 @@
       "табуретку",
       "тапки"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0105",
@@ -1937,7 +1937,7 @@
       "диван",
       "кактус"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0107",
@@ -2018,7 +2018,7 @@
       "диван",
       "торт"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0111",
@@ -2093,7 +2093,7 @@
       "тапки",
       "окно"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0115",
@@ -2170,7 +2170,7 @@
       "тапки",
       "стул"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0119",
@@ -2205,7 +2205,7 @@
       "кактус",
       "тапки"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0121",
@@ -2247,7 +2247,7 @@
       "табуретку",
       "стул"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0123",
@@ -2302,7 +2302,7 @@
       "торт",
       "смотрел"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0126",
@@ -2468,7 +2468,7 @@
       "окно",
       "тапки"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0135",
@@ -2598,7 +2598,7 @@
       "пил",
       "стул"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0142",
@@ -2691,7 +2691,7 @@
       "торт",
       "табуретку"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0147",
@@ -2802,7 +2802,7 @@
       "смотрел",
       "торт"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0153",
@@ -3033,7 +3033,7 @@
       "ведро",
       "торт"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0166",
@@ -3137,7 +3137,7 @@
       "стул",
       "тапки"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0172",
@@ -3338,7 +3338,7 @@
       "кактус",
       "табуретку"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0183",
@@ -3653,7 +3653,7 @@
       "табуретку",
       "ведро"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0200",
@@ -3857,7 +3857,7 @@
       "окно",
       "торт"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0211",
@@ -4038,7 +4038,7 @@
       "тапки",
       "пил"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0221",
@@ -4243,7 +4243,7 @@
       "табуретку",
       "окно"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0232",
@@ -4278,7 +4278,7 @@
       "ведро",
       "диван"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0234",
@@ -4463,7 +4463,7 @@
       "смотрел",
       "ведро"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0244",
@@ -4480,7 +4480,7 @@
       "торт",
       "диван"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0245",
@@ -4622,7 +4622,7 @@
       "диван",
       "торт"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0253",
@@ -4683,7 +4683,7 @@
       "ведро",
       "торт"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0256",
@@ -4700,7 +4700,7 @@
       "табуретку",
       "кактус"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0257",
@@ -4835,7 +4835,7 @@
       "окно",
       "торт"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0264",
@@ -4852,7 +4852,7 @@
       "ведро",
       "табуретку"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0265",
@@ -4925,7 +4925,7 @@
       "тапки",
       "смотрел"
     ],
-    "status": "draft"
+    "status": "promoted-to-sentences"
   },
   {
     "id": "d0269",
