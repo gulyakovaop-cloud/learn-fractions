@@ -15,8 +15,9 @@ DATA_FILE = os.path.join(
     'data', 'exercises', 'russian_sentence_words', 'sentences.json',
 )
 
-# Sentence content rules (spec/TASK10-RussianSentenceWords.md)
-MIN_SENTENCE_WORDS = 4
+# Sentence content rules (spec/TASK10-RussianSentenceWords.md).
+# 3-word sentences are allowed: they are simpler and fine for young learners.
+MIN_SENTENCE_WORDS = 3
 MAX_SENTENCE_WORDS = 8
 MIN_WORD_LEN = 1
 MAX_WORD_LEN = 10

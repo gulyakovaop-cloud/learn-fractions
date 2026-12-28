@@ -12,7 +12,8 @@ universe, framework picker, gamified feedback via `GameManager`.
 
 ## Sentence rules (content constraints)
 
-- **Sentence length:** 4–5 words.
+- **Sentence length:** 3–5 words (the loader allows 3–8; 3-word sentences
+  are simpler and fine for young learners).
 - **Word length:** every word is exactly **4–5 Cyrillic letters** (no
   punctuation inside words; the only punctuation is the final period).
   Words are 4+ letters by nature — there are no usable 1–3 letter Russian
@@ -67,7 +68,7 @@ error if it is missing or violates the rules below.
 `tests/test_russian_sentence_words.py` validates every sentence in the data
 file:
 
-1. Sentence has 4–5 words.
+1. Sentence has 3–5 words.
 2. Every word (and every distractor) is 4–5 letters, Cyrillic only.
 3. `hide` is a valid index.
 4. Exactly 3 distractors; none equals any word in the sentence; none
