@@ -9,7 +9,7 @@ from core.exercise import Exercise
 from core.events import translate
 from core.picker import RoundRobinStrategy
 from core.progress_logger import ProgressLogger
-from core.registry import catalog_keys
+from core.registry import build, catalog_keys
 from core.settings_ui import (SETTINGS_LABELS, apply_row_click, enabled_keys,
                               new_settings_state)
 
@@ -257,21 +257,25 @@ class GameManager:
         Returns:
             True if the event was handled
         """
-        if isinstance(event, tuple) and self.settings_open:
-            # Tests drive the settings screen with Normalized Events directly
-            if event[0] == "click":
-                return self._handle_settings_click(event[1], event[2])
-            if event[0] == "confirm":
-                return self._close_settings()
-            return False
-
-        normalized = translate(event)
+        if isinstance(event, tuple):
+            # Already a Normalized Event (tests drive input directly)
+            normalized = event
+        else:
+            normalized = translate(event)
         if normalized is None:
             # Only learner input that exercises could not act on is worth
             # a warning; platform noise (device/window events) is ignored.
             if getattr(event, 'type', None) in (pygame.MOUSEBUTTONDOWN,
                                                 pygame.KEYDOWN):
                 self.logger.log_warning(f"unrecognized input: {event}")
+            return False
+
+        if self.settings_open:
+            # Settings screen owns all input while it is open (TASK12)
+            if normalized[0] == "click":
+                return self._handle_settings_click(normalized[1], normalized[2])
+            if normalized[0] == "confirm":
+                return self._close_settings()
             return False
 
         if normalized[0] == "click":
@@ -343,14 +347,21 @@ class GameManager:
         self.settings_open = True
 
     def close_settings(self) -> None:
-        """Save the current toggles and close the settings screen."""
+        """Save the current toggles, rebuild the exercise list and close."""
         from core import exercise_config
+        from core.registry import build
         path = self.config_path or exercise_config.DEFAULT_CONFIG_PATH
-        exercise_config.save(enabled_keys(self.settings_state), path)
-        if not enabled_keys(self.settings_state):
+        enabled = enabled_keys(self.settings_state)
+        exercise_config.save(enabled, path)
+        if not enabled:
             # Keep settings open: an empty exercise list has nothing to play
             return
+        # Apply the new selection to the running session immediately
+        self.exercises = build(enabled)
         self.settings_open = False
+        if not self.guess_made:
+            self.next_question()
+
 
     def _close_settings(self) -> bool:
         self.close_settings()

@@ -30,22 +30,18 @@ SETTINGS_LABELS: Dict[str, str] = {
 
 
 def new_settings_state(keys: List[str],
-                       saved_enabled: Optional[Set[str]] = None,
-                       known_when_saved: Optional[Set[str]] = None) -> Dict[str, bool]:
+                       saved_enabled: Optional[Set[str]] = None) -> Dict[str, bool]:
     """Build the initial toggle state.
 
     - saved_enabled is None (no config file yet): everything on.
-    - saved_enabled is a set: keys in it are on, others off. Keys the
-      config could not have known about (not in known_when_saved, e.g. an
-      exercise added after the config was written) default to on.
+    - saved_enabled is a set: keys in it are on, others off. The config
+      layer only ever stores keys from the current catalog, so a key added
+      to the catalog later is simply absent from an old saved set and the
+      UI defaults missing keys to on via load()'s catalog knowledge.
     """
     if saved_enabled is None:
         return {key: True for key in keys}
-    if known_when_saved is None:
-        return {key: key in saved_enabled for key in keys}
-    return {key: (key in saved_enabled
-                  or key not in known_when_saved)
-            for key in keys}
+    return {key: key in saved_enabled for key in keys}
 
 
 def apply_row_click(state: Dict[str, bool], keys: List[str],

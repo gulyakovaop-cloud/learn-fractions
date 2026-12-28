@@ -102,22 +102,13 @@ class TestSettingsToggle(unittest.TestCase):
         state = new_settings_state(catalog_keys())
         self.assertTrue(all(state.values()))
 
-    def test_new_state_defaults_keys_the_config_never_knew_about_to_on(self):
-        # A saved config from an older version could not know about
-        # "brand_new_exercise"; the UI must still show it enabled.
-        keys = ["old_exercise", "brand_new_exercise"]
-        state = new_settings_state(
-            keys,
-            saved_enabled={"old_exercise"},
-            known_when_saved={"old_exercise"})
-        self.assertTrue(state["brand_new_exercise"])
-        self.assertTrue(state["old_exercise"])
-
-    def test_new_state_off_for_known_keys_not_in_saved_config(self):
+    def test_new_state_off_for_keys_absent_from_saved_config(self):
+        # A saved config records its full enabled set, so a key missing
+        # from it means the user turned it off.
         keys = ["a", "b"]
-        state = new_settings_state(keys, saved_enabled={"a"},
-                                   known_when_saved={"a", "b"})
+        state = new_settings_state(keys, saved_enabled={"a"})
         self.assertFalse(state["b"])
+        self.assertTrue(state["a"])
 
     def test_row_click_toggles_row(self):
         keys = ["a", "b", "c"]
@@ -171,16 +162,47 @@ class TestSettingsScreenRender(unittest.TestCase):
         from core import exercise_config
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "config.json")
-            original = exercise_config.DEFAULT_CONFIG_PATH
-            exercise_config.DEFAULT_CONFIG_PATH = path
-            try:
-                self.gm.config_path = path
-                self.gm.open_settings()
-                self.gm.handle_input(("click",) + self.gm._settings_done_click_pos())
-                self.assertFalse(self.gm.settings_open)
-                self.assertEqual(load(path), enabled_keys(self.gm.settings_state))
-            finally:
-                exercise_config.DEFAULT_CONFIG_PATH = original
+            self.gm.config_path = path
+            self.gm.open_settings()
+            self.gm.handle_input(("click",) + self.gm._settings_done_click_pos())
+            self.assertFalse(self.gm.settings_open)
+            self.assertEqual(load(path), enabled_keys(self.gm.settings_state))
+
+    def test_real_pygame_click_toggles_row(self):
+        # The game loop passes pygame events, not tuples: clicks must work
+        # through translate() as well.
+        import pygame
+        self.gm.open_settings()
+        keys = catalog_keys()
+        row_rect = self.gm._settings_row_rect(3)
+        ev = pygame.event.Event(pygame.MOUSEBUTTONDOWN,
+                                pos=(row_rect.centerx, row_rect.centery))
+        self.gm.handle_input(ev)
+        self.assertFalse(self.gm.settings_state[keys[3]])
+
+    def test_closing_with_all_off_keeps_settings_open_and_saves_empty(self):
+        import tempfile
+        self.gm.config_path = os.path.join(tempfile.mkdtemp(), "config.json")
+        self.gm.open_settings()
+        for i in range(len(catalog_keys())):
+            r = self.gm._settings_row_rect(i)
+            self.gm.handle_input(("click", r.centerx, r.centery))
+        self.gm.handle_input(("click",) + self.gm._settings_done_click_pos())
+        self.assertTrue(self.gm.settings_open)  # nothing to play: stays open
+        self.assertEqual(load(self.gm.config_path), set())
+
+    def test_closing_rebuilds_exercise_list_from_toggles(self):
+        import tempfile
+        self.gm.config_path = os.path.join(tempfile.mkdtemp(), "config.json")
+        self.gm.open_settings()
+        # Untick everything except russian_missing_letter, then Done
+        for i, key in enumerate(catalog_keys()):
+            if key != "russian_missing_letter":
+                r = self.gm._settings_row_rect(i)
+                self.gm.handle_input(("click", r.centerx, r.centery))
+        self.gm.handle_input(("click",) + self.gm._settings_done_click_pos())
+        self.assertEqual([ex.get_type() for ex in self.gm.exercises],
+                         ["russian_missing_letter"])
 
 
 if __name__ == "__main__":

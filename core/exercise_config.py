@@ -19,6 +19,9 @@ def load(path: str = DEFAULT_CONFIG_PATH) -> Set[str]:
     """Return the set of enabled config keys.
 
     Falls back to all catalog keys when the file is missing or invalid.
+    Unknown ids are ignored. Note: a key absent from a saved config means
+    disabled — to default *new* catalog entries to on, the saved file
+    would need to record which keys it knew about; out of scope for TASK12.
     """
     try:
         with open(path) as f:
