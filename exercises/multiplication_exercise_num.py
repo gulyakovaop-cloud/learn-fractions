@@ -3,6 +3,7 @@ from typing import Tuple, Any, List, Optional
 import pygame
 
 from core.exercise import Exercise
+from core.picker import QuestionItem
 
 
 class MultiplicationExerciseNum(Exercise):
@@ -32,10 +33,27 @@ class MultiplicationExerciseNum(Exercise):
         self.GREEN = (0, 180, 0)
         self.RED = (200, 0, 0)
 
-    def generate_question(self) -> Tuple[str, Any]:
-        """Generate a multiplication question with 4 choices."""
-        self.a = random.randint(2, self.max_number)
-        self.b = random.randint(2, self.max_number)
+    def get_question_universe(self) -> List[QuestionItem]:
+        """All facts 2..max_number x 2..max_number (TASK9)."""
+        return [
+            QuestionItem((a, b))
+            for a in range(2, self.max_number + 1)
+            for b in range(2, self.max_number + 1)
+        ]
+
+    def generate_question(self, item: Optional[QuestionItem] = None) -> Tuple[str, Any]:
+        """
+        Generate a multiplication question with 4 choices.
+
+        Args:
+            item: QuestionItem with key (a, b) picked by the framework;
+                  if None, picks a random pair (legacy behavior).
+        """
+        if item is not None:
+            self.a, self.b = item.key
+        else:
+            self.a = random.randint(2, self.max_number)
+            self.b = random.randint(2, self.max_number)
         self.correct_answer = self.a * self.b
 
         self.options = self._generate_options(self.correct_answer)
@@ -108,11 +126,23 @@ class MultiplicationExerciseNum(Exercise):
             text_surf = font.render(text, True, color)
             screen.blit(text_surf, (400 - text_surf.get_width() // 2, 360))
 
-    def handle_click(self, pos: tuple) -> Any:
-        """Return selected answer based on mouse click."""
-        for i, value in enumerate(self.options):
-            if self._get_option_rect(i).collidepoint(pos):
-                return value
+    def handle_input(self, event) -> Any:
+        """Handle a Normalized Event (see core/events.py).
+
+        Returns the selected answer or None.
+        """
+        if event[0] == "click":
+            pos = (event[1], event[2])
+            for i, value in enumerate(self.options):
+                if self._get_option_rect(i).collidepoint(pos):
+                    return value
+            return None
+
+        if event[0] == "select":
+            index = event[1] - 1
+            if 0 <= index < len(self.options):
+                return self.options[index]
+
         return None
 
     # ---------- Helpers ----------

@@ -105,8 +105,14 @@ class FractionComparisonExercise(Exercise):
         # Show result text
         self._draw_result_text(screen, fonts, guess == correct)
 
-    def handle_click(self, pos: tuple) -> Any:
-        """Process mouse click and return selected fraction or None."""
+    def handle_input(self, event) -> Any:
+        """Handle a Normalized Event (see core/events.py).
+
+        Returns the selected fraction or None.
+        """
+        if event[0] != "click":
+            return None
+        pos = (event[1], event[2])
         if self._get_fraction_rect(1).collidepoint(pos):
             return self.frac1
         elif self._get_fraction_rect(2).collidepoint(pos):

@@ -3,7 +3,8 @@
 
 import sys
 import os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Project root is the parent of tests/
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from exercises.double_number_line_exercise import DoubleNumberLineExercise
 

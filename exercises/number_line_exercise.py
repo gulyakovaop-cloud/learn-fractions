@@ -111,13 +111,21 @@ class NumberLineExercise(Exercise):
                 label = font.render(str(i/10), True, (0, 0, 0))
                 screen.blit(label, (x - label.get_width()//2, 215))
 
-    def get_click_position(self, mouse_x: int, screen_width: int = 800) -> float:
+    def handle_input(self, event) -> Any:
+        """Handle a Normalized Event (see core/events.py).
+
+        A click on the number line returns the guessed value (0.0-1.0).
+        """
+        if event[0] != "click":
+            return None
+        return self._click_position(event[1])
+
+    def _click_position(self, mouse_x: int) -> float:
         """
         Convert mouse x position to value between 0 and 1.
 
         Args:
             mouse_x: Mouse x coordinate
-            screen_width: Screen width (for calculating line positions)
 
         Returns:
             Value between 0.0 and 1.0

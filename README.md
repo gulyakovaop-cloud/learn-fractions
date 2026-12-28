@@ -93,7 +93,7 @@
     1. **Activate the virtual environment** (see above)
     2. Run specific test files:
     ```bash
-    python test_double_number_line.py
+    python tests/test_double_number_line.py
     ```
 
     ## Requirements
@@ -120,3 +120,100 @@
     - Difficulty levels
     - Statistics dashboard
     - Export progress reports
+## Task 7: Russian Alphabet Exercises (Phase 1)
+
+### Overview
+
+Added Russian alphabet recognition exercises with a health/progress system and audio-based learning.
+
+### Features
+
+- **Russian Letter Listening Exercise**: Learner hears a Russian letter name and identifies it from 4 visual options
+- **Health/Progress System**: Session-level progress bar (starts at 50%, +10% correct, -10% incorrect)
+- **Endgame Screens**: "Level Complete!" at 100%, "Try Again!" at 0% with review hints
+- **Audio Integration**: Plays letter-name recordings (placeholder tones included for testing)
+- **Visual Feedback**: Colorblind-safe progress bar with numeric percentage label
+
+### Data Requirements
+
+The exercise requires audio files for all 33 Russian letters:
+
+```
+data/
+├── effects/
+│   ├── correct.wav          # Success sound effect
+│   └── incorrect.wav        # Error sound effect
+└── exercises/
+    └── russian_listening/
+        └── audio/
+            ├── letter_a_1.wav    # At least one file per letter
+            ├── letter_b_1.wav
+            └── ...               # 33 files total
+```
+
+**File naming convention**: `letter_{letter_id}_{variant}.wav`
+- Letter IDs: `a`, `b`, `v`, `g`, `d`, `e`, `zh`, `z`, `i`, `invest`, `k`, `l`, `m`, `n`, `o`, `p`, `r`, `s`, `t`, `u`, `f`, `kh`, `ts`, `ch`, `sh`, `shch`, `hard`, `y`, `soft`, `e_ery`, `yu`, `ya`, `yo`
+- Variants: `_1`, `_2`, `_female`, `_male`, etc.
+
+See `data/README.md` for detailed requirements.
+
+### Generating Placeholder Audio
+
+For testing without real recordings:
+
+```bash
+python generate_placeholder_audio.py
+```
+
+This generates simple sine wave tones for each letter. Replace these with real recordings or TTS-generated audio for production use.
+
+### Running the Game
+
+```bash
+# Activate virtual environment
+source .venv/bin/activate  # macOS/Linux
+# or
+.venv\Scripts\activate     # Windows
+
+# Run the game
+python learn_pygame_solid.py
+```
+
+The Russian listening exercise is included in the exercise list. Toggle it by commenting/uncommenting in `learn_pygame_solid.py`.
+
+### Architecture Notes
+
+**Platform Abstraction (Task 8 groundwork)**:
+- `core/platform/context.py`: Abstract `PlatformContext` interface for platform services
+- `core/platform/pygame_platform.py`: Pygame implementation (desktop)
+- Enables future web UI support without rewriting exercise content
+
+**Exercise Design**:
+- Tuple-based layout (x, y, w, h) instead of pygame.Rect for cross-platform compatibility
+- Content separated into data modules (`exercises/russian_alphabet_data.py`)
+- Exercise logic independent of rendering details
+
+**Health System**:
+- Owned by `GameManager`, not exercises
+- Exercise-agnostic: reacts to `validate_guess()` results only
+- Ends sessions at 0% or 100% with gentle framing ("Try again!" / "Level complete!")
+
+### Testing
+
+```bash
+# Run all tests
+python -m unittest discover tests
+
+# Run specific test suites
+python -m unittest tests.test_russian_alphabet -v
+python -m unittest tests.test_health_system -v
+python tests/test_double_number_line.py
+```
+
+### Future Phases
+
+- **Phase 2**: Gamified feedback polish (sounds, animations, flash effects)
+- **Phase 3**: Sequence modes (ordered, random, hard letters)
+- **Phase 4**: Russian-to-English sound matching
+- **Phase 5**: Picture matching and short-word reading
+- **Task 8**: Web UI support via platform abstraction layer

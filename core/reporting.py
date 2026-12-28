@@ -26,6 +26,7 @@ def generate_report(log_file: str, output_dir: str):
         data = pd.read_csv(
             log_path,
             header=None,
+            comment="#",  # skip warning lines logged by ProgressLogger.log_warning
             names=[
                 "timestamp",
                 "exercise_type",

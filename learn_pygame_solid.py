@@ -1,13 +1,8 @@
 import pygame
 import sys
 
+from core import exercise_config, registry
 from core.game_manager import GameManager
-from exercises.multiplication_exercise_num import MultiplicationExerciseNum
-from exercises.number_line_exercise import NumberLineExercise
-from exercises.fraction_comparison_exercise import FractionComparisonExercise
-from exercises.advanced_fraction_comparison_exercise import AdvancedFractionComparisonExercise
-from exercises.multiplication_exercise import MultiplicationExercise
-from exercises.double_number_line_exercise import DoubleNumberLineExercise
 
 
 def main():
@@ -37,28 +32,14 @@ def main():
         'font': pygame.font.Font(None, 36),  # Alias for backward compatibility
     }
 
-    # Create exercises
-    exercises = [
-        NumberLineExercise(),
-        FractionComparisonExercise(),
-        # AdvancedFractionComparisonExercise(difficulty="easy"),
-        # AdvancedFractionComparisonExercise(difficulty="medium"),
-        AdvancedFractionComparisonExercise(difficulty="hard"),
-        # MultiplicationExercise(difficulty="easy"),
-        MultiplicationExerciseNum(5),
-        MultiplicationExerciseNum(6),
-        MultiplicationExerciseNum(7),
-        # MultiplicationExercise(difficulty="medium"),
-        # MultiplicationExercise(difficulty="hard"),
-        DoubleNumberLineExercise(difficulty="easy"),
-        DoubleNumberLineExercise(difficulty="medium"),
-        # DoubleNumberLineExercise(difficulty="hard"),  # Commented out for initial testing
-    ]
+    # Create exercises: only the ones ticked in the settings (TASK12).
+    # No config file yet -> everything enabled (default).
+    exercises = registry.build(exercise_config.load())
 
-    # Create game manager
+    # Create game manager (default picker: RoundRobinStrategy)
     game_manager = GameManager(exercises, screen, fonts)
 
-    # Initialize first question
+    # Initialize first question (opens settings itself if none enabled)
     game_manager.next_question()
 
     # Main game loop

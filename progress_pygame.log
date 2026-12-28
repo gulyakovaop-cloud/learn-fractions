@@ -920,3 +920,190 @@
 2026-02-04T23:55:09.737625, number_line, 3.43, 0.002, 1.00, Click where you think 0.13 is, 0.13, 0.12833333333333333
 2026-02-04T23:55:13.255080, fraction_comparison, 2.46, 0.000, 1.00, Which is smaller: 7/9 or 1/2?, 1/2, 1/2
 2026-02-04T23:56:14.483793, double_number_line, 60.47, 168.000, 0.00, If 3.75 is 15%, what is 60%?, 15.0, 183.0
+2026-12-26T13:32:33.717655, multiplication_choice, 4.51, 0.000, 1.00, What is 2 × 3 ?, 6, 6
+2026-12-26T13:57:52.791592, multiplication_choice, 16.86, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T14:28:28.492285, multiplication_choice, 2.64, 0.000, 1.00, What is 2 × 4 ?, 8, 8
+2026-12-26T14:36:45.915152, multiplication_choice, 3.39, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T14:36:50.377362, multiplication_choice, 2.51, 1.000, 0.00, What is 3 × 3 ?, 9, 8
+2026-12-26T14:36:54.273755, multiplication_choice, 2.40, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T14:36:57.958042, multiplication_choice, 2.51, 2.000, 0.00, What is 2 × 3 ?, 6, 8
+2026-12-26T14:37:04.741329, multiplication_choice, 2.84, 0.000, 1.00, What is 2 × 4 ?, 8, 8
+2026-12-26T14:37:08.155023, multiplication_choice, 2.43, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T14:37:10.943588, multiplication_choice, 1.89, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T14:37:14.616113, multiplication_choice, 2.55, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T14:37:17.174931, multiplication_choice, 1.71, 0.000, 1.00, What is 4 × 4 ?, 16, 16
+2026-12-26T14:37:22.055732, multiplication_choice, 2.85, 0.000, 1.00, What is 4 × 3 ?, 12, 12
+2026-12-26T14:37:27.519553, russian_letter_listening, 3.89, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=yo, Ё/ё, name=Ё), RussianLetter(id=yo, Ё/ё, name=Ё)
+2026-12-26T14:37:31.032325, multiplication_choice, 1.68, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T14:37:33.737134, multiplication_choice, 1.55, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T14:37:36.196646, multiplication_choice, 1.54, 0.000, 1.00, What is 2 × 3 ?, 6, 6
+2026-12-26T14:37:39.972223, multiplication_choice, 1.68, 0.000, 1.00, What is 2 × 3 ?, 6, 6
+2026-12-26T14:37:43.013799, multiplication_choice, 1.90, 0.000, 1.00, What is 4 × 4 ?, 16, 16
+2026-12-26T14:37:48.837904, russian_letter_listening, 4.25, 0.000, 0.00, Listen and identify the letter, RussianLetter(id=kh, Х/х, name=Ха), RussianLetter(id=z, З/з, name=Зэ)
+2026-12-26T14:37:57.087237, russian_letter_listening, 3.55, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=n, Н/н, name=Эн), RussianLetter(id=n, Н/н, name=Эн)
+2026-12-26T14:41:17.466967, multiplication_choice, 52.06, 2.000, 0.00, What is 2 × 3 ?, 6, 4
+2026-12-26T14:41:29.900985, multiplication_choice, 4.25, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T14:41:38.202277, russian_letter_listening, 5.08, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=n, Н/н, name=Эн), RussianLetter(id=n, Н/н, name=Эн)
+2026-12-26T14:41:45.331614, multiplication_choice, 3.70, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T14:41:56.615139, russian_letter_listening, 7.87, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=a, А/а, name=А), RussianLetter(id=a, А/а, name=А)
+2026-12-26T14:42:13.867188, multiplication_choice, 14.44, 0.000, 1.00, What is 4 × 4 ?, 16, 16
+2026-12-26T14:42:20.773797, multiplication_choice, 4.33, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T14:42:29.615851, russian_letter_listening, 5.30, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=g, Г/г, name=Гэ), RussianLetter(id=g, Г/г, name=Гэ)
+2026-12-26T14:42:40.599041, multiplication_choice, 9.11, 0.000, 1.00, What is 3 × 4 ?, 12, 12
+2026-12-26T14:42:48.659640, russian_letter_listening, 6.12, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=s, С/с, name=Эс), RussianLetter(id=s, С/с, name=Эс)
+2026-12-26T14:42:58.602020, multiplication_choice, 8.41, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T14:43:08.113043, multiplication_choice, 8.11, 0.000, 1.00, What is 3 × 4 ?, 12, 12
+2026-12-26T14:43:15.948341, russian_letter_listening, 5.97, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=yu, Ю/ю, name=Ю), RussianLetter(id=yu, Ю/ю, name=Ю)
+2026-12-26T14:43:24.701925, multiplication_choice, 6.04, 1.000, 0.00, What is 3 × 3 ?, 9, 10
+2026-12-26T14:43:32.773838, russian_letter_listening, 5.10, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=n, Н/н, name=Эн), RussianLetter(id=n, Н/н, name=Эн)
+2026-12-26T14:43:41.511340, multiplication_choice, 5.85, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T14:43:52.281519, multiplication_choice, 8.32, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T14:44:03.636904, russian_letter_listening, 8.55, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=a, А/а, name=А), RussianLetter(id=a, А/а, name=А)
+2026-12-26T14:44:11.162304, multiplication_choice, 5.76, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T14:44:21.296084, multiplication_choice, 8.75, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T14:44:28.816827, russian_letter_listening, 5.87, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=yo, Ё/ё, name=Ё), RussianLetter(id=yo, Ё/ё, name=Ё)
+2026-12-26T14:44:36.769521, multiplication_choice, 6.81, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T14:44:50.349019, multiplication_choice, 11.63, 0.000, 1.00, What is 4 × 3 ?, 12, 12
+2026-12-26T14:44:57.312710, russian_letter_listening, 4.58, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=ch, Ч/ч, name=Чэ), RussianLetter(id=ch, Ч/ч, name=Чэ)
+2026-12-26T14:46:44.022754, multiplication_choice, 85.63, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T14:46:53.935300, multiplication_choice, 7.54, 0.000, 1.00, What is 2 × 3 ?, 6, 6
+2026-12-26T14:47:01.385460, multiplication_choice, 4.85, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T14:47:07.713123, russian_letter_listening, 4.39, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=n, Н/н, name=Эн), RussianLetter(id=n, Н/н, name=Эн)
+2026-12-26T14:47:15.181080, russian_letter_listening, 4.31, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=sh, Ш/ш, name=Ша), RussianLetter(id=sh, Ш/ш, name=Ша)
+2026-12-26T14:47:25.756836, multiplication_choice, 6.61, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T14:47:38.176332, multiplication_choice, 10.63, 0.000, 1.00, What is 4 × 4 ?, 16, 16
+2026-12-26T14:47:46.217778, multiplication_choice, 5.22, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T14:47:52.809033, multiplication_choice, 4.30, 0.000, 1.00, What is 3 × 4 ?, 12, 12
+2026-12-26T14:47:58.491586, multiplication_choice, 1.95, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T15:10:00.394396, multiplication_choice, 8.60, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T15:10:19.030772, multiplication_choice, 3.52, 5.000, 0.00, What is 2 × 4 ?, 8, 13
+2026-12-26T15:10:23.158967, multiplication_choice, 2.01, 0.000, 1.00, What is 2 × 3 ?, 6, 6
+2026-12-26T15:10:29.931343, russian_letter_listening, 4.71, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=s, С/с, name=Эс), RussianLetter(id=s, С/с, name=Эс)
+2026-12-26T15:10:37.964681, russian_letter_listening, 3.74, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=shch, Щ/щ, name=Ща), RussianLetter(id=shch, Щ/щ, name=Ща)
+2026-12-26T15:10:41.269522, multiplication_choice, 1.84, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T15:10:46.095199, russian_letter_listening, 3.81, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=p, П/п, name=Пэ), RussianLetter(id=p, П/п, name=Пэ)
+2026-12-26T17:04:43.985245, russian_letter_listening, 14.04, 0.000, 0.00, Listen and identify the letter, RussianLetter(id=shch, Щ/щ, name=Ща), RussianLetter(id=d, Д/д, name=Дэ)
+2026-12-26T17:04:51.351710, russian_letter_listening, 5.43, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=b, Б/б, name=Бэ), RussianLetter(id=b, Б/б, name=Бэ)
+2026-12-26T17:05:01.822343, multiplication_choice, 8.68, 2.000, 0.00, What is 2 × 4 ?, 8, 6
+2026-12-26T17:05:11.083271, russian_letter_listening, 5.83, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=z, З/з, name=Зэ), RussianLetter(id=z, З/з, name=Зэ)
+2026-12-26T17:05:16.134243, multiplication_choice, 2.93, 0.000, 1.00, What is 2 × 4 ?, 8, 8
+2026-12-26T17:06:08.230793, multiplication_choice, 50.10, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T17:06:14.473249, multiplication_choice, 4.64, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T17:06:22.366004, russian_letter_listening, 6.69, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=ya, Я/я, name=Я), RussianLetter(id=ya, Я/я, name=Я)
+2026-12-26T17:06:29.626264, russian_letter_listening, 5.47, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=y, Ы/ы, name=Ы), RussianLetter(id=y, Ы/ы, name=Ы)
+2026-12-26T17:06:36.041989, multiplication_choice, 4.85, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T17:06:53.344226, multiplication_choice, 11.77, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T17:07:00.871454, multiplication_choice, 5.25, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T17:07:13.974946, multiplication_choice, 11.23, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T17:07:23.011255, multiplication_choice, 7.11, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T17:07:32.539014, multiplication_choice, 5.39, 0.000, 1.00, What is 2 × 3 ?, 6, 6
+2026-12-26T17:08:41.710646, multiplication_choice, 7.90, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T17:08:46.243831, multiplication_choice, 2.57, 0.000, 1.00, What is 2 × 3 ?, 6, 6
+2026-12-26T17:08:54.242860, russian_letter_listening, 6.13, 0.000, 0.00, Listen and identify the letter, RussianLetter(id=yu, Ю/ю, name=Ю), RussianLetter(id=o, О/о, name=О)
+2026-12-26T17:09:13.405172, multiplication_choice, 17.23, 1.000, 0.00, What is 4 × 4 ?, 16, 17
+2026-12-26T17:09:24.048975, multiplication_choice, 8.14, 1.000, 0.00, What is 2 × 4 ?, 8, 9
+2026-12-26T17:09:30.848408, russian_letter_listening, 4.80, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=e, Е/е, name=Е), RussianLetter(id=e, Е/е, name=Е)
+2026-12-26T17:09:37.696478, russian_letter_listening, 5.31, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=m, М/м, name=Эм), RussianLetter(id=m, М/м, name=Эм)
+2026-12-26T17:09:46.877246, multiplication_choice, 7.63, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T17:09:55.083250, multiplication_choice, 6.09, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T17:10:04.728488, multiplication_choice, 6.38, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T17:10:18.007401, multiplication_choice, 9.83, 1.000, 0.00, What is 3 × 2 ?, 6, 5
+2026-12-26T17:10:28.398264, multiplication_choice, 6.91, 1.000, 0.00, What is 5 × 2 ?, 10, 9
+2026-12-26T17:10:41.601463, multiplication_choice, 10.42, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T17:10:49.679313, russian_letter_listening, 5.95, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=yo, Ё/ё, name=Ё), RussianLetter(id=yo, Ё/ё, name=Ё)
+2026-12-26T17:11:15.798456, multiplication_choice, 24.14, 2.000, 0.00, What is 3 × 4 ?, 12, 10
+2026-12-26T17:11:25.102653, multiplication_choice, 5.95, 0.000, 1.00, What is 5 × 2 ?, 10, 10
+2026-12-26T17:11:31.495547, russian_letter_listening, 4.62, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=k, К/к, name=Ка), RussianLetter(id=k, К/к, name=Ка)
+2026-12-26T17:11:38.258588, multiplication_choice, 4.40, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T17:11:48.225353, russian_letter_listening, 7.93, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=sh, Ш/ш, name=Ша), RussianLetter(id=sh, Ш/ш, name=Ша)
+2026-12-26T17:12:00.090476, russian_letter_listening, 5.88, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=f, Ф/ф, name=Эф), RussianLetter(id=f, Ф/ф, name=Эф)
+2026-12-26T17:12:13.329009, multiplication_choice, 11.53, 0.000, 1.00, What is 3 × 4 ?, 12, 12
+2026-12-26T17:12:22.781978, multiplication_choice, 7.79, 1.000, 0.00, What is 2 × 4 ?, 8, 9
+2026-12-26T17:12:30.654734, russian_letter_listening, 6.02, 0.000, 0.00, Listen and identify the letter, RussianLetter(id=p, П/п, name=Пэ), RussianLetter(id=d, Д/д, name=Дэ)
+2026-12-26T17:12:47.980235, multiplication_choice, 4.15, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T17:12:55.584598, russian_letter_listening, 5.35, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=f, Ф/ф, name=Эф), RussianLetter(id=f, Ф/ф, name=Эф)
+2026-12-26T17:13:03.544076, russian_letter_listening, 5.88, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=l, Л/л, name=Эл), RussianLetter(id=l, Л/л, name=Эл)
+2026-12-26T17:13:23.523980, russian_letter_listening, 16.90, 0.000, 0.00, Listen and identify the letter, RussianLetter(id=kh, Х/х, name=Ха), RussianLetter(id=b, Б/б, name=Бэ)
+2026-12-26T17:13:34.923937, multiplication_choice, 9.53, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T17:13:42.439314, multiplication_choice, 5.15, 0.000, 1.00, What is 3 × 4 ?, 12, 12
+2026-12-26T17:13:54.085462, multiplication_choice, 8.55, 2.000, 0.00, What is 4 × 2 ?, 8, 10
+2026-12-26T17:14:05.400255, multiplication_choice, 8.17, 0.000, 1.00, What is 5 × 4 ?, 20, 20
+2026-12-26T17:14:20.922154, multiplication_choice, 13.74, 0.000, 1.00, What is 3 × 4 ?, 12, 12
+2026-12-26T17:15:00.417277, russian_letter_listening, 6.70, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=e, Е/е, name=Е), RussianLetter(id=e, Е/е, name=Е)
+2026-12-26T17:15:10.384443, multiplication_choice, 6.88, 0.000, 1.00, What is 4 × 4 ?, 16, 16
+2026-12-26T17:15:18.037283, multiplication_choice, 4.97, 2.000, 0.00, What is 4 × 3 ?, 12, 10
+2026-12-26T17:15:26.033954, russian_letter_listening, 5.72, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=hard, Ъ/ъ, name=Твердый знак), RussianLetter(id=hard, Ъ/ъ, name=Твердый знак)
+2026-12-26T17:15:32.812296, russian_letter_listening, 4.18, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=ch, Ч/ч, name=Чэ), RussianLetter(id=ch, Ч/ч, name=Чэ)
+2026-12-26T17:49:28.355737, russian_letter_listening, 3.32, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=z, З/з, name=Зэ), RussianLetter(id=z, З/з, name=Зэ)
+2026-12-26T17:49:31.522961, multiplication_choice, 2.31, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T17:49:36.261806, russian_letter_listening, 3.85, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=ya, Я/я, name=Я), RussianLetter(id=ya, Я/я, name=Я)
+2026-12-26T17:49:40.278268, multiplication_choice, 3.29, 0.000, 1.00, What is 3 × 4 ?, 12, 12
+2026-12-26T17:49:43.166665, multiplication_choice, 2.18, 0.000, 1.00, What is 4 × 4 ?, 16, 16
+2026-12-26T17:49:47.733866, russian_letter_listening, 3.39, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=r, Р/р, name=Эр), RussianLetter(id=r, Р/р, name=Эр)
+2026-12-26T17:49:50.298361, multiplication_choice, 1.98, 0.000, 1.00, What is 2 × 4 ?, 8, 8
+2026-12-26T17:49:52.856481, multiplication_choice, 1.77, 0.000, 1.00, What is 4 × 3 ?, 12, 12
+2026-12-26T17:49:56.604506, russian_letter_listening, 3.00, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=b, Б/б, name=Бэ), RussianLetter(id=b, Б/б, name=Бэ)
+2026-12-26T17:49:59.771258, multiplication_choice, 2.28, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T17:50:02.436218, multiplication_choice, 1.79, 0.000, 1.00, What is 2 × 4 ?, 8, 8
+2026-12-26T17:50:05.489355, multiplication_choice, 2.31, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T17:50:09.523595, russian_letter_listening, 3.18, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=ch, Ч/ч, name=Чэ), RussianLetter(id=ch, Ч/ч, name=Чэ)
+2026-12-26T17:50:12.523386, multiplication_choice, 1.85, 0.000, 1.00, What is 3 × 4 ?, 12, 12
+2026-12-26T17:50:15.241449, multiplication_choice, 1.90, 0.000, 1.00, What is 4 × 2 ?, 8, 8
+2026-12-26T17:53:03.133294, russian_letter_listening, 3.54, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=kh, Х/х, name=Ха), RussianLetter(id=kh, Х/х, name=Ха)
+2026-12-26T17:53:05.624078, multiplication_choice, 1.83, 0.000, 1.00, What is 3 × 4 ?, 12, 12
+2026-12-26T17:53:09.393990, russian_letter_listening, 3.09, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=g, Г/г, name=Гэ), RussianLetter(id=g, Г/г, name=Гэ)
+2026-12-26T17:53:13.064565, russian_letter_listening, 3.20, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=t, Т/т, name=Тэ), RussianLetter(id=t, Т/т, name=Тэ)
+2026-12-26T17:53:15.420015, multiplication_choice, 1.69, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T17:53:19.300308, russian_letter_listening, 3.01, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=u, У/у, name=У), RussianLetter(id=u, У/у, name=У)
+2026-12-26T17:53:23.830795, multiplication_choice, 3.77, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T17:53:27.296483, multiplication_choice, 2.61, 0.000, 1.00, What is 2 × 4 ?, 8, 8
+2026-12-26T17:53:30.408394, multiplication_choice, 1.45, 2.000, 0.00, What is 2 × 2 ?, 4, 2
+2026-12-26T17:53:34.044947, multiplication_choice, 1.40, 0.000, 1.00, What is 3 × 4 ?, 12, 12
+2026-12-26T17:53:38.505377, russian_letter_listening, 3.70, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=ts, Ц/ц, name=Цэ), RussianLetter(id=ts, Ц/ц, name=Цэ)
+2026-12-26T17:53:41.444306, multiplication_choice, 2.39, 1.000, 0.00, What is 4 × 2 ?, 8, 7
+2026-12-26T17:53:45.307686, multiplication_choice, 2.98, 5.000, 0.00, What is 3 × 3 ?, 9, 14
+2026-12-26T17:53:49.503982, multiplication_choice, 3.30, 3.000, 0.00, What is 2 × 3 ?, 6, 3
+2026-12-26T17:53:54.227514, russian_letter_listening, 3.95, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=s, С/с, name=Эс), RussianLetter(id=s, С/с, name=Эс)
+2026-12-26T17:53:58.043013, multiplication_choice, 3.07, 5.000, 0.00, What is 2 × 5 ?, 10, 15
+2026-12-26T17:54:01.507791, multiplication_choice, 2.79, 1.000, 0.00, What is 3 × 5 ?, 15, 16
+2026-12-26T17:54:06.782084, russian_letter_listening, 4.03, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=shch, Щ/щ, name=Ща), RussianLetter(id=shch, Щ/щ, name=Ща)
+2026-12-26T17:54:10.411225, russian_letter_listening, 3.08, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=hard, Ъ/ъ, name=Твердый знак), RussianLetter(id=hard, Ъ/ъ, name=Твердый знак)
+2026-12-26T17:54:13.231177, multiplication_choice, 1.80, 3.000, 0.00, What is 5 × 2 ?, 10, 7
+2026-12-26T17:54:16.183656, multiplication_choice, 2.19, 3.000, 0.00, What is 4 × 3 ?, 12, 9
+2026-12-26T17:54:20.520844, multiplication_choice, 3.40, 1.000, 0.00, What is 2 × 3 ?, 6, 7
+2026-12-26T17:54:24.274713, multiplication_choice, 1.51, 2.000, 0.00, What is 4 × 2 ?, 8, 6
+2026-12-26T17:54:27.748016, multiplication_choice, 2.38, 2.000, 0.00, What is 3 × 3 ?, 9, 11
+2026-12-26T17:54:30.052842, multiplication_choice, 1.57, 3.000, 0.00, What is 4 × 4 ?, 16, 19
+2026-12-26T17:54:34.020788, multiplication_choice, 2.31, 0.000, 1.00, What is 4 × 3 ?, 12, 12
+2026-12-26T17:54:38.836266, russian_letter_listening, 3.14, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=l, Л/л, name=Эл), RussianLetter(id=l, Л/л, name=Эл)
+2026-12-26T18:12:36.505117, multiplication_choice, 2.58, 0.000, 1.00, What is 3 × 2 ?, 6, 6
+2026-12-26T18:12:40.940017, multiplication_choice, 3.45, 0.000, 1.00, What is 4 × 4 ?, 16, 16
+2026-12-26T18:12:45.221449, russian_letter_listening, 3.15, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=z, З/з, name=Зэ), RussianLetter(id=z, З/з, name=Зэ)
+2026-12-26T18:12:48.620895, russian_letter_listening, 2.74, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=b, Б/б, name=Бэ), RussianLetter(id=b, Б/б, name=Бэ)
+2026-12-26T18:12:54.576946, russian_missing_letter, 5.12, 0.000, 0.00, Which letter is missing?, RussianLetter(id=ch, Ч/ч, name=Чэ), RussianLetter(id=l, Л/л, name=Эл)
+2026-12-26T18:13:02.724214, russian_letter_listening, 3.01, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=k, К/к, name=Ка), RussianLetter(id=k, К/к, name=Ка)
+2026-12-26T18:13:06.731453, russian_letter_listening, 3.28, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=zh, Ж/ж, name=Жэ), RussianLetter(id=zh, Ж/ж, name=Жэ)
+2026-12-26T18:13:09.991553, multiplication_choice, 2.07, 0.000, 1.00, What is 2 × 3 ?, 6, 6
+2026-12-26T18:13:16.269406, russian_missing_letter, 5.55, 0.000, 1.00, Which letter is missing?, RussianLetter(id=e_ery, Э/э, name=Э), RussianLetter(id=e_ery, Э/э, name=Э)
+2026-12-26T18:13:20.827244, multiplication_choice, 3.55, 0.000, 1.00, What is 3 × 3 ?, 9, 9
+2026-12-26T18:13:23.201547, multiplication_choice, 1.67, 0.000, 1.00, What is 4 × 2 ?, 8, 8
+2026-12-26T18:13:27.378187, russian_letter_listening, 3.32, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=shch, Щ/щ, name=Ща), RussianLetter(id=shch, Щ/щ, name=Ща)
+2026-12-26T18:13:34.747892, russian_letter_listening, 6.17, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=a, А/а, name=А), RussianLetter(id=a, А/а, name=А)
+2026-12-26T18:13:37.411830, multiplication_choice, 1.82, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T18:13:41.330064, russian_letter_listening, 2.99, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=p, П/п, name=Пэ), RussianLetter(id=p, П/п, name=Пэ)
+2026-12-26T18:13:45.584233, russian_letter_listening, 3.69, 0.000, 1.00, Listen and identify the letter, RussianLetter(id=ya, Я/я, name=Я), RussianLetter(id=ya, Я/я, name=Я)
+2026-12-26T18:13:53.823813, russian_missing_letter, 7.82, 0.000, 1.00, Which letter is missing?, RussianLetter(id=m, М/м, name=Эм), RussianLetter(id=m, М/м, name=Эм)
+2026-12-26T18:13:58.521804, russian_missing_letter, 3.54, 0.000, 1.00, Which letter is missing?, RussianLetter(id=n, Н/н, name=Эн), RussianLetter(id=n, Н/н, name=Эн)
+2026-12-26T18:14:01.876151, multiplication_choice, 1.48, 0.000, 1.00, What is 2 × 4 ?, 8, 8
+2026-12-26T18:28:40.329378, russian_sentence_words, 0.01, 0.000, 1.00, Прочитай предложение. Какое слово пропущено?, выпил, выпил
+2026-12-26T18:29:20.016225, multiplication_choice, 2.44, 0.000, 1.00, What is 4 × 4 ?, 16, 16
+2026-12-26T18:29:34.157587, russian_sentence_words, 5.19, 0.000, 1.00, Прочитай предложение. Какое слово пропущено?, лужу, лужу
+2026-12-26T18:29:38.229944, russian_letter_listening, 3.28, 0.000, 0.00, Listen and identify the letter, RussianLetter(id=hard, Ъ/ъ, name=Твердый знак), RussianLetter(id=e_ery, Э/э, name=Э)
+2026-12-26T18:29:41.006577, multiplication_choice, 1.88, 0.000, 1.00, What is 5 × 5 ?, 25, 25
+2026-12-26T18:29:44.042710, russian_letter_listening, 2.15, 0.000, 0.00, Listen and identify the letter, RussianLetter(id=v, В/в, name=Вэ), RussianLetter(id=p, П/п, name=Пэ)
+2026-12-26T18:29:46.327972, multiplication_choice, 1.50, 0.000, 1.00, What is 2 × 2 ?, 4, 4
+2026-12-26T18:30:05.244949, russian_sentence_words, 18.19, 0.000, 0.00, Прочитай предложение. Какое слово пропущено?, снег, борщ
+2026-12-26T18:30:08.901047, russian_missing_letter, 2.60, 0.000, 1.00, Which letter is missing?, RussianLetter(id=o, О/о, name=О), RussianLetter(id=o, О/о, name=О)
+2026-12-26T18:30:14.565220, russian_missing_letter, 4.83, 0.000, 1.00, Which letter is missing?, RussianLetter(id=z, З/з, name=Зэ), RussianLetter(id=z, З/з, name=Зэ)
+2026-12-26T18:30:18.617414, russian_sentence_words, 3.36, 0.000, 1.00, Прочитай предложение. Какое слово пропущено?, птицы, птицы
+2026-12-26T18:30:25.422634, multiplication_choice, 1.99, 0.000, 1.00, What is 2 × 4 ?, 8, 8

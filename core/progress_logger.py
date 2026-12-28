@@ -22,7 +22,14 @@ class ProgressLogger:
             accuracy: Accuracy score (0.0 to 1.0)
         """
         timestamp = datetime.datetime.now().isoformat()
-        distance = abs(float(guess) - float(correct)) if guess is not None and correct is not None else 0.0
+        # Distance only makes sense for numeric answers; non-numeric
+        # answers (e.g. Russian letters) are recorded with distance 0.
+        distance = 0.0
+        if guess is not None and correct is not None:
+            try:
+                distance = abs(float(guess) - float(correct))
+            except (TypeError, ValueError):
+                distance = 0.0
 
         log_entry = (
             f"{timestamp}, {exercise_type}, {thinking_time:.2f}, "
@@ -34,3 +41,16 @@ class ProgressLogger:
                 f.write(log_entry)
         except Exception as e:
             print(f"Error logging progress: {e}")
+
+    def log_warning(self, message: str) -> None:
+        """
+        Record a warning (e.g. unrecognized input) without treating it as
+        an attempt. Prefixed with '#' so attempt parsers can skip the line.
+        """
+        print(f"Warning: {message}")
+        timestamp = datetime.datetime.now().isoformat()
+        try:
+            with open(self.log_file, 'a', encoding='utf-8') as f:
+                f.write(f"# WARNING {timestamp}, {message}\n")
+        except Exception as e:
+            print(f"Error logging warning: {e}")

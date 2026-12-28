@@ -1,5 +1,13 @@
 # Development Agent Guidelines
 
+## Language Convention
+
+- The user and the agent talk in **English** (the user has no Russian keyboard
+  and refers to Russian text by close English words by meaning).
+- Docs, comments, and spec files are written in **English**.
+- **Russian** is used only inside exercises (sentences, distractors) and in
+  lesson-specific comments when needed.
+
 ## Development Environment Setup
 
 ### Virtual Environment Activation
@@ -37,6 +45,8 @@ learn-fractions/
 │   ├── multiplication_exercise_num.py
 │   └── double_number_line_exercise.py
 ├── reports/                # Generated reports
+├── tests/                  # Test scripts (test_*.py)
+├── spec/                   # Task specs and TODO.md
 ├── main.py                 # CLI entry point
 ├── learn_pygame_solid.py   # Main Pygame application
 ├── requirements.txt        # Python dependencies
@@ -59,7 +69,7 @@ python main.py --report --log-file progress_pygame.log --output-dir reports
 ### Testing
 ```bash
 # Test specific exercise
-python test_double_number_line.py
+python tests/test_double_number_line.py
 
 # Run game with specific exercises
 python learn_pygame_solid.py
@@ -74,7 +84,10 @@ python learn_pygame_solid.py
    - `generate_question()` - returns (question_text, correct_answer)
    - `validate_guess(guess)` - returns (is_correct, accuracy_score)
    - `get_type()` - returns exercise type string
-   - Optional: `render_question()`, `render_feedback()`, `handle_click()`
+   - `handle_input(event)` - the single input interface: receives Normalized Events
+     (`("click", x, y)`, `("select", n)`, `("confirm",)` — see `core/events.py` and
+     `GLOSSARY.md`) and returns a guess or None. Never accept pygame events.
+   - Optional: `render_question()`, `render_feedback()`
 4. Add import to `exercises/__init__.py`
 5. Add instance to exercise list in `learn_pygame_solid.py`
 
@@ -82,7 +95,7 @@ python learn_pygame_solid.py
 - Use consistent color scheme (BLACK, WHITE, RED, BLUE, GREEN, GRAY)
 - Follow existing coordinate system (800x600 screen)
 - Use fonts dictionary from GameManager
-- Implement proper mouse interaction via `handle_click()` method
+- Implement input via `handle_input()` with Normalized Events; GameManager owns guess gating (do not track `guess_made` per exercise)
 - Provide clear visual feedback
 
 ### Testing Guidelines
@@ -150,7 +163,7 @@ pip install -r requirements.txt
 python learn_pygame_solid.py
 
 # Run specific test
-python test_double_number_line.py
+python tests/test_double_number_line.py
 
 # Generate reports
 python main.py --report
