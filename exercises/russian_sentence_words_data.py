@@ -106,7 +106,12 @@ def _validate_sentence(entry, index: int) -> RussianSentence:
 
 
 def load_sentences(path: str = DATA_FILE) -> List[RussianSentence]:
-    """Load and validate all sentences. Raises ValueError on any violation."""
+    """Load and validate all sentences.
+
+    Individual invalid sentences are skipped with a warning (one bad card
+    must not disable the whole exercise). Raises ValueError only when the
+    file is missing/malformed, or no valid sentence remains.
+    """
     if not os.path.isfile(path):
         raise ValueError(f"Sentences data file not found: {path}")
     with open(path, encoding='utf-8') as f:
@@ -116,7 +121,15 @@ def load_sentences(path: str = DATA_FILE) -> List[RussianSentence]:
     if not isinstance(entries, list) or not entries:
         raise ValueError(f"{path}: 'sentences' must be a non-empty list")
 
-    sentences = [_validate_sentence(entry, i) for i, entry in enumerate(entries)]
+    sentences: List[RussianSentence] = []
+    for i, entry in enumerate(entries):
+        try:
+            sentences.append(_validate_sentence(entry, i))
+        except ValueError as e:
+            print(f"Warning: skipping {e}")
+
+    if not sentences:
+        raise ValueError(f"{path}: no valid sentences left after validation")
 
     ids = [s.sentence_id for s in sentences]
     if len(set(ids)) != len(ids):

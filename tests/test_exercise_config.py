@@ -143,6 +143,10 @@ class TestSettingsScreenRender(unittest.TestCase):
                       'small': pygame.font.Font(None, 24)}
         from core.game_manager import GameManager
         self.gm = GameManager([], self.screen, self.fonts)
+        # Isolate from the real data/config.json
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.gm.config_path = os.path.join(self._tmp.name, "config.json")
 
     def test_settings_screen_renders_without_crash(self):
         self.gm.open_settings()

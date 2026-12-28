@@ -131,6 +131,21 @@ class TestLoaderValidation(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_sentences(path)
 
+    def test_invalid_sentence_is_skipped_not_fatal(self):
+        # One bad card must not kill the whole exercise; it is skipped
+        # with a warning while the good sentences still load.
+        path = self._write([self._good(), self._good(words=['Мама', 'ела']),
+                            self._good(id='s002')])
+        sentences = load_sentences(path)
+        self.assertEqual([s.sentence_id for s in sentences], ['s001', 's002'])
+
+    def test_all_sentences_invalid_raises(self):
+        # If nothing valid remains, the exercise cannot run: fail fast.
+        path = self._write([self._good(words=['Мама', 'ела']),
+                            self._good(id='s002', words=['Папа', 'спал'])])
+        with self.assertRaises(ValueError):
+            load_sentences(path)
+
 
 class TestSentenceWordsExerciseLogic(unittest.TestCase):
     """Exercise logic tests without pygame rendering."""
