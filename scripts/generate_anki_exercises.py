@@ -27,19 +27,22 @@ import requests
 import sys
 from pathlib import Path
 
-# Parse command-line arguments
-parser = argparse.ArgumentParser(description='Generate Anki exercises with LLM validation')
-parser.add_argument('--debug', action='store_true', help='Show full LLM request/response')
-parser.add_argument('--dry-run', action='store_true', help='Don\'t update JSON file, just show results')
-parser.add_argument('--limit', type=int, default=20, help='Number of records to process (default: 20)')
-args = parser.parse_args()
-
 # Paths
 SCRIPT_DIR = Path(__file__).parent
 DATA_DIR = SCRIPT_DIR.parent / 'data' / 'exercises' / 'russian_sentence_words'
 ANKI_DB = DATA_DIR / 'anki_1000_words.db'
 CANDIDATES_FILE = DATA_DIR / 'candidates-to-approve.json'
+SENTENCES_FILE = DATA_DIR / 'sentences.json'
 LLM_ENDPOINT = 'http://localhost:8080/v1/chat/completions'
+
+# Parse command-line arguments
+parser = argparse.ArgumentParser(description='Generate Anki exercises with LLM validation')
+parser.add_argument('--debug', action='store_true', help='Show full LLM request/response')
+parser.add_argument('--dry-run', action='store_true', help='Don\'t update output file, just show results')
+parser.add_argument('--limit', type=int, default=20, help='Number of records to process (default: 20)')
+parser.add_argument('--output', type=str, default=str(CANDIDATES_FILE), 
+                    help='Output JSON file (default: candidates-to-approve.json)')
+args = parser.parse_args()
 
 
 def load_anki_words(db_path: Path) -> list[str]:
@@ -319,26 +322,45 @@ def main():
             print(f"     Answer: {answer}")
             print(f"     Distractors: {', '.join(ex['distractors'])}")
     
-    # Update JSON file unless dry-run
+    # Update output file unless dry-run
+    output_path = Path(args.output)
     if not args.dry_run and accepted:
-        print(f"\nUpdating {CANDIDATES_FILE}...")
-        candidates = json.load(open(CANDIDATES_FILE))
+        print(f"\nUpdating {output_path}...")
         
-        # Assign proper IDs
-        max_draft_id = max(int(c['id'][1:]) for c in candidates if c['id'].startswith('d'))
-        for ex in accepted:
-            max_draft_id += 1
-            ex['id'] = f"d{max_draft_id:04d}"
+        # Load existing file or create new structure
+        if output_path.exists():
+            output_data = json.load(open(output_path))
+        else:
+            # Determine structure based on filename
+            if 'sentences.json' in output_path.name:
+                output_data = {'sentences': []}
+            else:
+                output_data = []
         
-        candidates.extend(accepted)
+        # Assign proper IDs for candidates file
+        if isinstance(output_data, list) and output_data:
+            max_draft_id = max(int(c['id'][1:]) for c in output_data if c['id'].startswith('d'))
+            for ex in accepted:
+                max_draft_id += 1
+                ex['id'] = f"d{max_draft_id:04d}"
+            output_data.extend(accepted)
+        elif isinstance(output_data, dict) and 'sentences' in output_data:
+            max_id = max(int(s['id'][1:]) for s in output_data['sentences'])
+            for ex in accepted:
+                max_id += 1
+                ex['id'] = f"s{max_id:03d}"
+                # Remove candidate-specific fields
+                ex.pop('book', None)
+                ex.pop('status', None)
+            output_data['sentences'].extend(accepted)
         
-        with open(CANDIDATES_FILE, 'w', encoding='utf-8') as f:
-            json.dump(candidates, f, ensure_ascii=False, indent=2)
+        with open(output_path, 'w', encoding='utf-8') as f:
+            json.dump(output_data, f, ensure_ascii=False, indent=2)
             f.write('\n')
         
-        print(f"Added {len(accepted)} exercises to candidates file")
+        print(f"Added {len(accepted)} exercises to {output_path}")
     elif args.dry_run:
-        print(f"\n[DRY-RUN] Would update {CANDIDATES_FILE} with {len(accepted)} exercises")
+        print(f"\n[DRY-RUN] Would update {output_path} with {len(accepted)} exercises")
     else:
         print(f"\nNo exercises to add")
 
