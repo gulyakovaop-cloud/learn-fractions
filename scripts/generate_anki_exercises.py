@@ -9,14 +9,30 @@ For each Anki record:
 4. Validate each distractor via LLM at localhost:8080
 5. Regenerate distractors that "make sense" until all 3 don't make sense
 6. Save accepted exercises
+
+Usage:
+    python generate_anki_exercises.py [--debug] [--dry-run] [--limit N]
+
+Options:
+    --debug      Show full LLM request/response for each call
+    --dry-run    Don't update candidates-to-approve.json, just show results
+    --limit N    Process only N records (default: 20)
 """
 
+import argparse
 import json
 import sqlite3
 import random
 import requests
 import sys
 from pathlib import Path
+
+# Parse command-line arguments
+parser = argparse.ArgumentParser(description='Generate Anki exercises with LLM validation')
+parser.add_argument('--debug', action='store_true', help='Show full LLM request/response')
+parser.add_argument('--dry-run', action='store_true', help='Don\'t update JSON file, just show results')
+parser.add_argument('--limit', type=int, default=20, help='Number of records to process (default: 20)')
+args = parser.parse_args()
 
 # Paths
 SCRIPT_DIR = Path(__file__).parent
@@ -65,10 +81,10 @@ def extract_anki_sentences(db_path: Path) -> list[dict]:
     return records
 
 
-def validate_distractor_with_llm(sentence: str, distractor: str) -> bool:
+def validate_distractor_with_llm(sentence: str, distractor: str) -> tuple[bool, str]:
     """
     Call local LLM to check if a sentence with the distractor makes sense.
-    Returns True if the sentence makes sense (distractor is too good), False otherwise.
+    Returns (makes_sense, llm_response).
     """
     # Replace the hidden word with the distractor
     test_sentence = sentence.replace('___', distractor)
@@ -79,24 +95,51 @@ Sentence: {test_sentence}
 
 Answer with only one word: YES if it makes sense, NO if it doesn't make sense or looks wrong."""
 
+    if args.debug:
+        print(f"\n{'='*60}")
+        print(f"LLM DEBUG - Request:")
+        print(f"  Sentence: {test_sentence}")
+        print(f"  Distractor: {distractor}")
+        print(f"  Prompt:\n{prompt}")
+        print(f"{'='*60}")
+    
     try:
         response = requests.post(
             LLM_ENDPOINT,
             json={
-                "model": "default",
+                "model": "qwen4",
                 "messages": [{"role": "user", "content": prompt}],
-                "max_tokens": 10,
+                "max_tokens": 100,
                 "temperature": 0
             },
-            timeout=10
+            timeout=30
         )
         response.raise_for_status()
-        result = response.json()['choices'][0]['message']['content'].strip().upper()
-        return 'YES' in result
+        
+        data = response.json()
+        if 'choices' not in data or not data['choices']:
+            raise ValueError(f"Unexpected response format: {data}")
+        
+        content = data['choices'][0]['message']['content']
+        if content is None:
+            raise ValueError(f"LLM returned None content: {data}")
+        
+        result = content.strip().upper()
+        
+        if args.debug:
+            print(f"LLM DEBUG - Response:")
+            print(f"  Raw response: {result}")
+            print(f"  Makes sense: {'YES' in result}")
+            print(f"{'='*60}\n")
+        
+        return 'YES' in result, result
     except Exception as e:
-        print(f"  Warning: LLM call failed: {e}")
-        # If LLM fails, assume distractor is fine (conservative)
-        return False
+        print(f"  ERROR: LLM call failed: {e}")
+        if args.debug:
+            print(f"  Error details: {type(e).__name__}: {e}")
+            print(f"  Response: {response.text if 'response' in locals() else 'no response'}")
+        # Fail fast - don't accept on error
+        raise RuntimeError(f"LLM validation failed: {e}")
 
 
 def generate_distractors(all_words: list[str], original_word: str, count: int = 3) -> list[str]:
@@ -108,10 +151,11 @@ def generate_distractors(all_words: list[str], original_word: str, count: int = 
     return random.sample(available, count)
 
 
-def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5) -> dict | None:
+def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5) -> tuple[dict | None, str]:
     """
     Process one Anki record and generate a validated exercise.
-    Returns the exercise dict if accepted, None if failed after max retries.
+    Returns (exercise_dict, status_message).
+    Returns (None, reason) if failed after max retries.
     """
     word = record['word']
     sentence = record['sentence']
@@ -119,8 +163,7 @@ def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5
     # Split sentence into words
     words = sentence.split()
     if len(words) < 4 or len(words) > 8:
-        print(f"  Skipping: sentence too short or too long ({len(words)} words)")
-        return None
+        return None, f"sentence too short or too long ({len(words)} words)"
     
     # Clean words
     clean_words = []
@@ -130,8 +173,7 @@ def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5
             clean_words.append(w_clean)
     
     if len(clean_words) < 4:
-        print(f"  Skipping: not enough valid words after cleaning")
-        return None
+        return None, "not enough valid words after cleaning"
     
     # Find the word to hide (prefer content words, not function words)
     function_words = {'и', 'в', 'на', 'с', 'к', 'по', 'за', 'у', 'из', 'от', 'до', 'для', 'не', 'но', 'а', 'же', 'бы'}
@@ -141,8 +183,7 @@ def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5
             candidates_to_hide.append(i)
     
     if not candidates_to_hide:
-        print(f"  Skipping: no suitable word to hide")
-        return None
+        return None, "no suitable word to hide"
     
     hide_idx = random.choice(candidates_to_hide)
     answer = clean_words[hide_idx]
@@ -152,44 +193,59 @@ def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5
     words_with_gap[hide_idx] = '___'
     sentence_with_gap = ' '.join(words_with_gap)
     
+    if args.debug:
+        print(f"\n{'#'*60}")
+        print(f"PROCESSING: {word}")
+        print(f"Original sentence: {sentence}")
+        print(f"Gap sentence: {sentence_with_gap}")
+        print(f"Answer: {answer}")
+        print(f"{'#'*60}")
+    
     # Generate and validate distractors
     distractors = []
-    for attempt in range(max_retries):
-        new_distractors = generate_distractors(all_words, answer, 3 - len(distractors))
+    attempt = 0
+    while attempt < max_retries and len(distractors) < 3:
+        attempt += 1
+        remaining = 3 - len(distractors)
+        new_distractors = generate_distractors(all_words, answer, remaining)
         
         if not new_distractors:
-            print(f"  Failed: couldn't generate enough distractors")
-            return None
+            return None, "couldn't generate enough distractors"
         
-        all_valid = True
         for distractor in new_distractors:
-            print(f"  Attempt {attempt + 1}: testing distractor '{distractor}'...")
-            makes_sense = validate_distractor_with_llm(sentence_with_gap, distractor)
+            print(f"  Attempt {attempt}: testing distractor '{distractor}'...")
+            makes_sense, llm_response = validate_distractor_with_llm(sentence_with_gap, distractor)
             
             if makes_sense:
-                print(f"    ✗ '{distractor}' makes sense - will regenerate")
-                all_valid = False
+                print(f"    ✗ '{distractor}' makes sense (LLM: {llm_response}) - will regenerate")
             else:
-                print(f"    ✓ '{distractor}' doesn't make sense - good!")
+                print(f"    ✓ '{distractor}' doesn't make sense (LLM: {llm_response}) - accepted")
                 distractors.append(distractor)
-        
-        if all_valid and len(distractors) == 3:
-            # All 3 distractors validated
-            return {
-                'id': f"d{attempt:04d}",  # Temporary ID, will be reassigned
-                'book': 'Anki_1000_words',
-                'words': clean_words,
-                'hide': hide_idx,
-                'distractors': distractors,
-                'status': 'ai-review-accepted'
-            }
     
-    print(f"  Failed: couldn't validate 3 distractors after {max_retries} retries")
-    return None
+    if len(distractors) == 3:
+        exercise = {
+            'id': f"tmp_{word}",  # Temporary ID, will be reassigned
+            'book': 'Anki_1000_words',
+            'words': clean_words,
+            'hide': hide_idx,
+            'distractors': distractors,
+            'status': 'ai-review-accepted'
+        }
+        return exercise, "accepted"
+    else:
+        return None, f"couldn't validate 3 distractors after {max_retries} retries"
 
 
 def main():
     """Main execution."""
+    print("="*60)
+    print("Anki Exercise Generator with LLM Validation")
+    print("="*60)
+    print(f"Mode: {'DEBUG' if args.debug else 'NORMAL'}")
+    print(f"Limit: {args.limit} records")
+    print(f"Dry-run: {'YES (no file updates)' if args.dry_run else 'NO (will update JSON)'}")
+    print()
+    
     print("Loading Anki database...")
     if not ANKI_DB.exists():
         print(f"Error: Anki database not found at {ANKI_DB}")
@@ -202,33 +258,75 @@ def main():
     # Extract sentences
     records = extract_anki_sentences(ANKI_DB)
     print(f"Extracted {len(records)} sentences from Anki")
+    print()
     
     # Process each record
     accepted = []
-    for i, record in enumerate(records[:20], 1):  # Process first 20 for now
-        print(f"\nProcessing record {i}/{min(20, len(records))}: {record['word']}")
-        print(f"  Sentence: {record['sentence']}")
+    rejected = []
+    
+    for i, record in enumerate(records[:args.limit], 1):
+        print(f"\n{'='*60}")
+        print(f"[{i}/{min(args.limit, len(records))}] Processing: {record['word']}")
+        print(f"{'='*60}")
         
-        exercise = process_anki_record(record, all_words)
+        exercise, status = process_anki_record(record, all_words)
+        
         if exercise:
             accepted.append(exercise)
-            print(f"  ✓ Accepted!")
+            print(f"\n✓ RESULT: ACCEPTED")
+            words_display = exercise['words'].copy()
+            words_display[exercise['hide']] = '___'
+            print(f"  Sentence: {' '.join(words_display)}")
+            print(f"  Answer: {exercise['words'][exercise['hide']]}")
+            print(f"  Distractors: {', '.join(exercise['distractors'])}")
         else:
-            print(f"  ✗ Rejected")
+            rejected.append((record, status))
+            print(f"\n✗ RESULT: REJECTED")
+            print(f"  Reason: {status}")
     
-    print(f"\n\nProcessed {min(20, len(records))} records")
+    # Summary
+    print(f"\n\n{'='*60}")
+    print("SUMMARY")
+    print(f"{'='*60}")
+    print(f"Processed: {min(args.limit, len(records))} records")
     print(f"Accepted: {len(accepted)}")
-    print(f"Rejected: {min(20, len(records)) - len(accepted)}")
+    print(f"Rejected: {len(rejected)}")
     
-    # Show accepted exercises
+    if rejected:
+        print(f"\nRejected records:")
+        for record, reason in rejected:
+            print(f"  - {record['word']}: {reason}")
+    
     if accepted:
-        print("\nAccepted exercises:")
+        print(f"\nAccepted exercises:")
         for ex in accepted:
             words_display = ex['words'].copy()
             words_display[ex['hide']] = '___'
-            print(f"  {' '.join(words_display)}")
-            print(f"    Answer: {ex['words'][ex['hide']]}")
+            print(f"  {words_display[ex['hide']]} → {' '.join(words_display)}")
             print(f"    Distractors: {', '.join(ex['distractors'])}")
+    
+    # Update JSON file unless dry-run
+    if not args.dry_run and accepted:
+        print(f"\nUpdating {CANDIDATES_FILE}...")
+        candidates = json.load(open(CANDIDATES_FILE))
+        
+        # Assign proper IDs
+        max_draft_id = max(int(c['id'][1:]) for c in candidates if c['id'].startswith('d'))
+        for ex in accepted:
+            max_draft_id += 1
+            ex['id'] = f"d{max_draft_id:04d}"
+        
+        candidates.extend(accepted)
+        
+        with open(CANDIDATES_FILE, 'w', encoding='utf-8') as f:
+            json.dump(candidates, f, ensure_ascii=False, indent=2)
+            f.write('\n')
+        
+        print(f"Added {len(accepted)} exercises to candidates file")
+    elif args.dry_run:
+        print(f"\n[DRY-RUN] Would update {CANDIDATES_FILE} with {len(accepted)} exercises")
+    else:
+        print(f"\nNo exercises to add")
 
 
 if __name__ == '__main__':
