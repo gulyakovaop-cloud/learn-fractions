@@ -10,3 +10,5 @@ __pycache__/
 
 # Data files
 data/exercises/russian_listening/audio
+# User exercise settings (TASK12)
+data/config.json
