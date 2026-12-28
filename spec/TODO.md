@@ -39,3 +39,8 @@ Russian Reading batch (Task11, easiest first — see spec/TASK11-RussianReadingB
 - Missing letter in a word: «к_чка», pick the missing letter from 4
 - True or false sentence: read «Корова гавкает», click Да / Нет
 - Sentence assembly: 4 shuffled word tiles, click them in the right order
+
+UI settings (new idea): configuration control — a settings screen/menu where the user can
+select from UI with ticks (checkboxes) which exercises are enabled and which are disabled.
+The game session should only include enabled exercises. Persist the selection across runs
+(e.g. a small config file), with a sensible default (all enabled) on first launch.
