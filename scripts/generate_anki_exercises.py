@@ -345,7 +345,10 @@ def main():
                 ex['id'] = f"d{max_draft_id:04d}"
             output_data.extend(accepted)
         elif isinstance(output_data, dict) and 'sentences' in output_data:
-            max_id = max(int(s['id'][1:]) for s in output_data['sentences'])
+            if output_data['sentences']:
+                max_id = max(int(s['id'][1:]) for s in output_data['sentences'])
+            else:
+                max_id = 0
             for ex in accepted:
                 max_id += 1
                 ex['id'] = f"s{max_id:03d}"
