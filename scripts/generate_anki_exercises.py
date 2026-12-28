@@ -175,17 +175,18 @@ def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5
     if len(clean_words) < 2:
         return None, "sentence has fewer than 2 valid words"
     
-    # Find the word to hide (prefer content words, not function words)
-    function_words = {'и', 'в', 'на', 'с', 'к', 'по', 'за', 'у', 'из', 'от', 'до', 'для', 'не', 'но', 'а', 'же', 'бы'}
-    candidates_to_hide = []
+    # Find the learning word (from field 0) in the sentence
+    # The learning word should be in the sentence (case-insensitive match)
+    word_lower = word.lower()
+    hide_idx = None
     for i, w in enumerate(clean_words):
-        if len(w) >= 3 and w.lower() not in function_words:
-            candidates_to_hide.append(i)
+        if w.lower() == word_lower:
+            hide_idx = i
+            break
     
-    if not candidates_to_hide:
-        return None, "no suitable word to hide"
+    if hide_idx is None:
+        return None, f"learning word '{word}' not found in sentence"
     
-    hide_idx = random.choice(candidates_to_hide)
     answer = clean_words[hide_idx]
     
     # Create sentence with gap
