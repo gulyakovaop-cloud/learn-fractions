@@ -43,7 +43,7 @@ LLM_ENDPOINT = 'http://localhost:8080/v1/chat/completions'
 
 
 def load_anki_words(db_path: Path) -> list[str]:
-    """Load all Russian words from Anki database field 0."""
+    """Load all Russian words from Anki database field 0 (single words only)."""
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     cursor.execute("SELECT flds FROM notes")
@@ -52,7 +52,10 @@ def load_anki_words(db_path: Path) -> list[str]:
     for (flds,) in cursor.fetchall():
         parts = flds.split('\x1f')
         if parts and parts[0].strip():
-            words.append(parts[0].strip())
+            word = parts[0].strip()
+            # Only include single words (no spaces)
+            if ' ' not in word:
+                words.append(word)
     
     conn.close()
     return words
@@ -96,12 +99,11 @@ Sentence: {test_sentence}
 Answer with only one word: YES if it makes sense, NO if it doesn't make sense or looks wrong."""
 
     if args.debug:
-        print(f"\n{'='*60}")
-        print(f"LLM DEBUG - Request:")
-        print(f"  Sentence: {test_sentence}")
-        print(f"  Distractor: {distractor}")
-        print(f"  Prompt:\n{prompt}")
-        print(f"{'='*60}")
+        print(f"\n{'='*70}")
+        print(f"LLM REQUEST - Full text:")
+        print(f"{'='*70}")
+        print(prompt)
+        print(f"{'='*70}")
     
     try:
         response = requests.post(
@@ -127,10 +129,12 @@ Answer with only one word: YES if it makes sense, NO if it doesn't make sense or
         result = content.strip().upper()
         
         if args.debug:
-            print(f"LLM DEBUG - Response:")
-            print(f"  Raw response: {result}")
-            print(f"  Makes sense: {'YES' in result}")
-            print(f"{'='*60}\n")
+            print(f"\n{'='*70}")
+            print(f"LLM RESPONSE - Full text:")
+            print(f"{'='*70}")
+            print(result)
+            print(f"Interpretation: {'MAKES SENSE' if 'YES' in result else 'DOES NOT MAKE SENSE'}")
+            print(f"{'='*70}\n")
         
         return 'YES' in result, result
     except Exception as e:
@@ -160,20 +164,16 @@ def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5
     word = record['word']
     sentence = record['sentence']
     
-    # Split sentence into words
+    # Split sentence into words and clean
     words = sentence.split()
-    if len(words) < 4 or len(words) > 8:
-        return None, f"sentence too short or too long ({len(words)} words)"
-    
-    # Clean words
     clean_words = []
     for w in words:
         w_clean = w.strip('.,!?;:')
         if len(w_clean) >= 1 and len(w_clean) <= 10:
             clean_words.append(w_clean)
     
-    if len(clean_words) < 4:
-        return None, "not enough valid words after cleaning"
+    if len(clean_words) < 2:
+        return None, "sentence has fewer than 2 valid words"
     
     # Find the word to hide (prefer content words, not function words)
     function_words = {'и', 'в', 'на', 'с', 'к', 'по', 'за', 'у', 'из', 'от', 'до', 'для', 'не', 'но', 'а', 'же', 'бы'}
@@ -194,12 +194,14 @@ def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5
     sentence_with_gap = ' '.join(words_with_gap)
     
     if args.debug:
-        print(f"\n{'#'*60}")
-        print(f"PROCESSING: {word}")
-        print(f"Original sentence: {sentence}")
-        print(f"Gap sentence: {sentence_with_gap}")
-        print(f"Answer: {answer}")
-        print(f"{'#'*60}")
+        print(f"\n{'='*70}")
+        print(f"EXERCISE GENERATION: {word}")
+        print(f"{'='*70}")
+        print(f"Original sentence from Anki: {sentence}")
+        print(f"Learning word to hide: '{answer}' (position {hide_idx})")
+        print(f"Sentence with gap: {sentence_with_gap}")
+        print(f"\nGoal: Generate 3 distractors that DON'T make sense in this sentence")
+        print(f"{'='*70}\n")
     
     # Generate and validate distractors
     distractors = []
@@ -213,13 +215,22 @@ def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5
             return None, "couldn't generate enough distractors"
         
         for distractor in new_distractors:
-            print(f"  Attempt {attempt}: testing distractor '{distractor}'...")
+            if args.debug:
+                print(f"\n--- Distractor #{len(distractors) + 1} (attempt {attempt}) ---")
+                print(f"Testing word: '{distractor}'")
+            
             makes_sense, llm_response = validate_distractor_with_llm(sentence_with_gap, distractor)
             
             if makes_sense:
-                print(f"    ✗ '{distractor}' makes sense (LLM: {llm_response}) - will regenerate")
+                if args.debug:
+                    print(f"Result: LLM says this MAKES SENSE -> reject this distractor, try another")
+                else:
+                    print(f"  ✗ '{distractor}' makes sense (LLM: {llm_response}) - will regenerate")
             else:
-                print(f"    ✓ '{distractor}' doesn't make sense (LLM: {llm_response}) - accepted")
+                if args.debug:
+                    print(f"Result: LLM says this DOESN'T make sense -> ACCEPT this distractor")
+                else:
+                    print(f"  ✓ '{distractor}' doesn't make sense (LLM: {llm_response}) - accepted")
                 distractors.append(distractor)
     
     if len(distractors) == 3:
@@ -298,12 +309,14 @@ def main():
             print(f"  - {record['word']}: {reason}")
     
     if accepted:
-        print(f"\nAccepted exercises:")
-        for ex in accepted:
+        print(f"\nAccepted exercises ({len(accepted)} total):")
+        for i, ex in enumerate(accepted, 1):
             words_display = ex['words'].copy()
+            answer = ex['words'][ex['hide']]
             words_display[ex['hide']] = '___'
-            print(f"  {words_display[ex['hide']]} → {' '.join(words_display)}")
-            print(f"    Distractors: {', '.join(ex['distractors'])}")
+            print(f"\n  {i}. Sentence: {' '.join(words_display)}")
+            print(f"     Answer: {answer}")
+            print(f"     Distractors: {', '.join(ex['distractors'])}")
     
     # Update JSON file unless dry-run
     if not args.dry_run and accepted:
