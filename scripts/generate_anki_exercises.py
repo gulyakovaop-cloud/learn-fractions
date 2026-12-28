@@ -180,7 +180,7 @@ def generate_distractors(all_words: list[str], original_word: str, count: int = 
 
 
 def process_sentence(clean_words: list[str], hide_idx: int, source_label: str,
-                     all_words: list[str], max_retries: int = 5) -> tuple[dict | None, str]:
+                     all_words: list[str], max_retries: int = 10) -> tuple[dict | None, str]:
     """
     Build a validated exercise from an already-split sentence.
 
@@ -254,7 +254,7 @@ def process_sentence(clean_words: list[str], hide_idx: int, source_label: str,
         return None, f"couldn't validate 3 distractors after {max_retries} retries"
 
 
-def process_anki_record(record: dict, all_words: list[str], max_retries: int = 5) -> tuple[dict | None, str]:
+def process_anki_record(record: dict, all_words: list[str], max_retries: int = 10) -> tuple[dict | None, str]:
     """
     Process one Anki record and generate a validated exercise.
     Returns (exercise_dict, status_message).
